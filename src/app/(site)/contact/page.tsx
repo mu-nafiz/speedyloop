@@ -1,0 +1,72 @@
+import type { Metadata } from "next";
+import { Mail, MapPin } from "lucide-react";
+import { ContactForm } from "@/components/site/ContactForm";
+import { ScrollReveal } from "@/components/site/ScrollReveal";
+import { getSiteSettings } from "@/lib/data/store";
+
+export const metadata: Metadata = {
+  title: "Contact",
+  description:
+    "Start a discovery conversation with SpeedyLoop about AI automation, bounded AI agents, or business process automation.",
+};
+
+export const dynamic = "force-dynamic";
+
+export default async function ContactPage() {
+  const settings = await getSiteSettings();
+
+  return (
+    <div className="bg-paper py-16 sm:py-24">
+      <ScrollReveal>
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="grid gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <span className="inline-block rounded-full border border-border bg-surface px-3 py-1 text-xs font-semibold text-muted">
+              Contact
+            </span>
+            <h1 className="mt-4 text-4xl font-bold tracking-tight text-ink sm:text-5xl">
+              Let&apos;s look at your workflow.
+            </h1>
+            <p className="mt-5 text-base leading-relaxed text-muted">
+              Share what feels repetitive, error-prone, or fragmented in your
+              operations. We&apos;ll reply with practical thoughts on whether
+              automation or an agent fits—and what it would take to build cleanly.
+            </p>
+
+            <div className="mt-10 space-y-5 rounded-xl border border-border bg-surface p-6">
+              <div className="flex items-start gap-3">
+                <Mail className="mt-0.5 h-5 w-5 text-blue" />
+                <div>
+                  <p className="text-xs font-semibold tracking-wider text-muted uppercase">
+                    Direct Email
+                  </p>
+                  <a
+                    href={`mailto:${settings.contact_email}`}
+                    className="mt-0.5 block text-sm font-semibold text-ink hover:text-blue"
+                  >
+                    {settings.contact_email}
+                  </a>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-3">
+                <MapPin className="mt-0.5 h-5 w-5 text-blue" />
+                <div>
+                  <p className="text-xs font-semibold tracking-wider text-muted uppercase">
+                    Location
+                  </p>
+                  <p className="mt-0.5 text-sm text-ink">{settings.location}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="rounded-2xl border border-border bg-paper p-6 sm:p-10 lg:col-span-7">
+            <ContactForm />
+          </div>
+        </div>
+      </div>
+      </ScrollReveal>
+    </div>
+  );
+}

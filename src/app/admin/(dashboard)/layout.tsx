@@ -1,0 +1,30 @@
+import type { Metadata } from "next";
+import { redirect } from "next/navigation";
+import { getAdminSession } from "@/lib/auth/session";
+import { AdminShell } from "@/components/admin/AdminShell";
+import { promoteDueScheduledContent } from "@/lib/data/store";
+
+export const metadata: Metadata = {
+  title: {
+    default: "Admin CMS",
+    template: "%s | SpeedyLoop Admin",
+  },
+  robots: { index: false, follow: false },
+};
+
+export const dynamic = "force-dynamic";
+
+export default async function AdminDashboardLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  const session = await getAdminSession();
+  if (!session) {
+    redirect("/admin/login");
+  }
+
+  await promoteDueScheduledContent();
+
+  return <AdminShell session={session}>{children}</AdminShell>;
+}
