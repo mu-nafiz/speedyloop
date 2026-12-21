@@ -147,6 +147,7 @@ export const siteSettingsSchema = z.object({
   tagline: z.string().trim().min(4).max(160),
   description: z.string().trim().min(10).max(400),
   contact_email: z.string().trim().email(),
+  whatsapp_number: z.string().trim().max(30).optional(),
   location: z.string().trim().min(2).max(120),
   availability_note: z.string().trim().max(200),
   social_links: z.object({
@@ -162,4 +163,32 @@ export const siteSettingsSchema = z.object({
     default_description: z.string().trim().min(10).max(240),
     og_image_url: z.string().trim().min(1),
   }),
+});
+
+export const templateInputSchema = z.object({
+  title: z.string().trim().min(2, "Title is required").max(160),
+  slug: z
+    .string()
+    .trim()
+    .min(2, "Slug is required")
+    .regex(/^[a-z0-9-]+$/, "Slug must be lowercase letters, numbers, and hyphens"),
+  excerpt: z.string().trim().min(10, "Summary must be at least 10 characters").max(400),
+  description: z.string().trim().optional().nullable(),
+  template_type: z.enum([
+    "Website Template",
+    "AI Agent Template",
+    "AI Automation Template",
+  ]),
+  price_usd: z.number().min(0).max(100000).default(0),
+  price_bdt: z.number().int().min(0).max(10000000).default(0),
+  is_free: z.boolean().default(false),
+  status: publishStatusSchema,
+  featured: z.boolean().default(false),
+  sort_order: z.number().int().min(0).max(9999).default(0),
+  cover_image_url: optionalUrl,
+  preview_url: optionalUrl,
+  included_items: z.array(z.string().trim().min(1)).default([]),
+  tools: z.array(z.string().trim().min(1)).default([]),
+  seo_title: z.string().trim().max(120).optional().nullable(),
+  meta_description: z.string().trim().max(200).optional().nullable(),
 });

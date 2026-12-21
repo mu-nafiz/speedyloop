@@ -89,6 +89,11 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
                   </Link>
                 </li>
                 <li>
+                  <Link href="/templates" className="hover:text-white">
+                    Templates
+                  </Link>
+                </li>
+                <li>
                   <Link href="/insights" className="hover:text-white">
                     Insights
                   </Link>
@@ -130,8 +135,16 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
                   </Link>
                 </li>
                 <li>
-                  <Link href="/projects" className="hover:text-white">
-                    Research & Builds
+                  <Link
+                    href="/services#website-design-development"
+                    className="hover:text-white"
+                  >
+                    Website Design & Dev
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/templates" className="hover:text-white">
+                    Templates Store
                   </Link>
                 </li>
               </ul>
@@ -148,6 +161,16 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
                     className="hover:text-white"
                   >
                     {settings.contact_email}
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={`https://wa.me/${(settings.whatsapp_number || "8801540380805").replace(/[^\d]/g, "")}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-white"
+                  >
+                    WhatsApp: +{(settings.whatsapp_number || "8801540380805").replace(/[^\d]/g, "")}
                   </a>
                 </li>
                 <li>

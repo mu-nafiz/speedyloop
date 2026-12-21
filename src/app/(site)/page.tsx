@@ -5,7 +5,9 @@ import {
   CheckCircle2,
   Cpu,
   GitBranch,
+  Globe,
   Layers,
+  MessageCircle,
   ShieldCheck,
   Sparkles,
   Workflow,
@@ -15,6 +17,7 @@ import {
   getCategories,
   getPublishedPosts,
   getPublishedProjects,
+  getPublishedTemplates,
   getSiteSettings,
 } from "@/lib/data/store";
 import { formatDate } from "@/lib/utils";
@@ -64,6 +67,19 @@ const SERVICE_PILLARS = [
     ],
     icon: GitBranch,
     accent: "bg-yellow/25 text-ink",
+  },
+  {
+    id: "website-design-development",
+    title: "Website Design & Development",
+    description:
+      "Modern, responsive websites built to fit your needs—choose between custom Next.js / React web applications or tailored WordPress sites.",
+    outcomes: [
+      "Custom Web Apps: Next.js, React, TypeScript & custom CMS",
+      "WordPress Track: Custom themes, speed & easy content editing",
+      "Mobile-first UI/UX, SEO structure & conversion-focused flows",
+    ],
+    icon: Globe,
+    accent: "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400",
   },
 ];
 
@@ -148,14 +164,16 @@ const HOME_FAQS: FaqItem[] = [
 ];
 
 export default async function HomePage() {
-  const [projects, posts, categories, settings] = await Promise.all([
+  const [projects, posts, templates, categories, settings] = await Promise.all([
     getPublishedProjects({ featuredOnly: true }),
     getPublishedPosts(),
+    getPublishedTemplates({ featuredOnly: true }),
     getCategories(),
     getSiteSettings(),
   ]);
 
   const featuredProjects = projects.slice(0, 3);
+  const featuredTemplates = templates.slice(0, 3);
   const recentPosts = posts.slice(0, 3);
   const categoryMap = new Map(categories.map((c) => [c.id, c.name]));
 
@@ -315,7 +333,7 @@ export default async function HomePage() {
                   Core Capabilities
                 </span>
                 <h2 className="mt-3 text-3xl font-bold tracking-tight text-ink sm:text-4xl">
-                  Focused on three practical pillars
+                  Focused on four practical pillars
                 </h2>
               </div>
               <Link
@@ -327,7 +345,7 @@ export default async function HomePage() {
               </Link>
             </div>
 
-            <div className="mt-12 grid gap-6 lg:grid-cols-3">
+            <div className="mt-12 grid gap-6 md:grid-cols-2">
               {SERVICE_PILLARS.map((pillar) => {
                 const Icon = pillar.icon;
                 return (
@@ -506,6 +524,75 @@ export default async function HomePage() {
         </ScrollReveal>
       </section>
 
+      {/* 5b. Featured Templates (CMS Dynamic) */}
+      {featuredTemplates.length > 0 && (
+        <section className="border-b border-border bg-surface py-20 sm:py-24">
+          <ScrollReveal>
+            <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+              <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+                <div>
+                  <span className="inline-block rounded-full border border-border bg-paper px-3 py-1 text-xs font-semibold text-muted">
+                    Templates & Blueprints
+                  </span>
+                  <h2 className="mt-3 text-3xl font-bold tracking-tight text-ink sm:text-4xl">
+                    Ready-to-use Website, AI Agent & Automation Templates
+                  </h2>
+                </div>
+                <Link
+                  href="/templates"
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-blue hover:underline"
+                >
+                  Browse all templates
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+              </div>
+
+              <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+                {featuredTemplates.map((tpl) => (
+                  <Link
+                    key={tpl.id}
+                    href={`/templates/${tpl.slug}`}
+                    className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-paper transition-all duration-300 hover:-translate-y-1 hover:border-ink/30 hover:shadow-lg"
+                  >
+                    <div className="aspect-[16/10] w-full overflow-hidden border-b border-border bg-surface">
+                      <img
+                        src={tpl.cover_image_url || "/og-image.png"}
+                        alt={tpl.title}
+                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                      />
+                    </div>
+                    <div className="flex flex-1 flex-col justify-between p-6">
+                      <div>
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="rounded-full bg-blue-soft px-2.5 py-0.5 text-[11px] font-semibold text-blue">
+                            {tpl.template_type}
+                          </span>
+                          <span className="font-mono text-xs font-bold text-ink">
+                            {tpl.is_free
+                              ? "Free"
+                              : `$${tpl.price_usd} · ৳${tpl.price_bdt.toLocaleString("en-US")}`}
+                          </span>
+                        </div>
+                        <h3 className="mt-3 text-lg font-bold text-ink group-hover:text-blue">
+                          {tpl.title}
+                        </h3>
+                        <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-muted">
+                          {tpl.excerpt}
+                        </p>
+                      </div>
+                      <div className="mt-5 flex items-center gap-1.5 text-sm font-semibold text-ink group-hover:text-blue">
+                        View & Buy
+                        <ArrowRight className="h-4 w-4" />
+                      </div>
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </ScrollReveal>
+        </section>
+      )}
+
       {/* 6. How We Work */}
       <section className="bg-dark-surface py-20 text-white sm:py-24">
         <ScrollReveal>
@@ -629,9 +716,22 @@ export default async function HomePage() {
                 {settings.availability_note}
               </p>
             </div>
-            <GlowButton href="/contact" size="lg" variant="dark" className="shrink-0">
-              Start a Discovery Conversation
-            </GlowButton>
+            <div className="flex flex-wrap items-center gap-3">
+              <GlowButton href="/contact" size="lg" variant="dark" className="shrink-0">
+                Start a Discovery Conversation
+              </GlowButton>
+              <a
+                href={`https://wa.me/${(settings.whatsapp_number || "8801540380805").replace(/[^\d]/g, "")}?text=${encodeURIComponent(
+                  "Hi SpeedyLoop, I would like to discuss a project."
+                )}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-glossy btn-glossy-secondary btn-glossy-lg shrink-0"
+              >
+                <MessageCircle className="h-4 w-4" />
+                WhatsApp
+              </a>
+            </div>
           </div>
         </ScrollReveal>
       </section>

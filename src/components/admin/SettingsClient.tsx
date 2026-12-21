@@ -76,6 +76,20 @@ export function SettingsClient({ initial }: { initial: SiteSettings }) {
             className="mt-1 w-full rounded-md border border-border px-3 py-2 text-sm"
           />
         </div>
+        <div>
+          <label className="block text-xs font-semibold text-muted">
+            WhatsApp Number (for Template Orders)
+          </label>
+          <input
+            type="text"
+            placeholder="+8801700000000"
+            value={settings.whatsapp_number ?? ""}
+            onChange={(e) =>
+              setSettings({ ...settings, whatsapp_number: e.target.value })
+            }
+            className="mt-1 w-full rounded-md border border-border px-3 py-2 text-sm"
+          />
+        </div>
       </div>
 
       <div>

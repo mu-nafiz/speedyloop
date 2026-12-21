@@ -22,6 +22,16 @@ const PROJECT_TYPE_OPTIONS = [
     description: "Cross-tool syncs, webhooks & deterministic workflows",
   },
   {
+    value: "Website Design & Development",
+    label: "Website Design & Development (Next.js / WordPress)",
+    description: "Custom React/Next.js web apps or WordPress websites",
+  },
+  {
+    value: "Template Purchase / Setup",
+    label: "Template Purchase / Custom Setup",
+    description: "Buy or customize a Website, AI Agent, or Automation template",
+  },
+  {
     value: "Workflow Audit / Research",
     label: "Workflow Audit / Research",
     description: "Map bottlenecks and evaluate automation feasibility",
@@ -33,13 +43,21 @@ const PROJECT_TYPE_OPTIONS = [
   },
 ];
 
-export function ContactForm() {
+export function ContactForm({ initialTemplate }: { initialTemplate?: string }) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [company, setCompany] = useState("");
   const [website, setWebsite] = useState("");
-  const [projectType, setProjectType] = useState(PROJECT_TYPE_OPTIONS[0].value);
-  const [message, setMessage] = useState("");
+  const [projectType, setProjectType] = useState(
+    initialTemplate
+      ? "Template Purchase / Setup"
+      : PROJECT_TYPE_OPTIONS[0].value
+  );
+  const [message, setMessage] = useState(
+    initialTemplate
+      ? `Hi SpeedyLoop, I would like to purchase / inquire about the template: "${initialTemplate}".`
+      : ""
+  );
   const [consent, setConsent] = useState(false);
   const [honeypot, setHoneypot] = useState("");
 

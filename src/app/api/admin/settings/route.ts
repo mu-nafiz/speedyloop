@@ -34,8 +34,7 @@ export async function PUT(request: Request) {
     }
 
     const saved = await updateSiteSettings(parsed.data, session.displayName);
-    revalidatePath("/");
-    revalidatePath("/contact");
+    revalidatePath("/", "layout");
     return NextResponse.json({ settings: saved });
   } catch {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });

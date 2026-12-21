@@ -16,6 +16,7 @@ import type {
   Project,
   SiteSettings,
   Tag,
+  Template,
 } from "@/types/cms";
 
 const DATA_DIR = path.join(process.cwd(), ".data");
@@ -1533,4 +1534,266 @@ export async function restoreRevision(
     }
   });
   return restored;
+}
+
+// =========================================================
+// Templates Queries & Mutations
+// =========================================================
+function mapSupabaseTemplate(row: Record<string, unknown>): Template {
+  return {
+    id: String(row.id),
+    title: String(row.title),
+    slug: String(row.slug),
+    excerpt: String(row.excerpt),
+    description: (row.description as string | null) ?? null,
+    template_type:
+      (row.template_type as Template["template_type"]) ?? "Website Template",
+    price_usd: Number(row.price_usd ?? 0),
+    price_bdt: Number(row.price_bdt ?? 0),
+    is_free: Boolean(row.is_free),
+    status: (row.status as Template["status"]) ?? "draft",
+    featured: Boolean(row.featured),
+    sort_order: Number(row.sort_order ?? 0),
+    cover_image_url: (row.cover_image_url as string | null) ?? null,
+    preview_url: (row.preview_url as string | null) ?? null,
+    included_items: Array.isArray(row.included_items)
+      ? (row.included_items as string[])
+      : [],
+    tools: Array.isArray(row.tools) ? (row.tools as string[]) : [],
+    seo_title: (row.seo_title as string | null) ?? null,
+    meta_description: (row.meta_description as string | null) ?? null,
+    published_at: (row.published_at as string | null) ?? null,
+    created_at: String(row.created_at),
+    updated_at: String(row.updated_at),
+    deleted_at: (row.deleted_at as string | null) ?? null,
+  };
+}
+
+export async function getPublishedTemplates(filters?: {
+  templateType?: string;
+  featuredOnly?: boolean;
+}): Promise<Template[]> {
+  const sb = createSupabaseAdminClient();
+  if (sb) {
+    let query = sb
+      .from("templates")
+      .select("*")
+      .eq("status", "published")
+      .is("deleted_at", null)
+      .order("sort_order", { ascending: true });
+    if (filters?.featuredOnly) query = query.eq("featured", true);
+    if (filters?.templateType)
+      query = query.eq("template_type", filters.templateType);
+    const { data, error } = await query;
+    if (error) return [];
+    return (data ?? []).map(mapSupabaseTemplate);
+  }
+
+  const db = await readDb();
+  let list = (db.templates ?? INITIAL_SEED_STATE.templates ?? []).filter(
+    (t) => t.status === "published" && !t.deleted_at
+  );
+  if (filters?.featuredOnly) list = list.filter((t) => t.featured);
+  if (filters?.templateType) {
+    list = list.filter((t) => t.template_type === filters.templateType);
+  }
+  return list.sort((a, b) => a.sort_order - b.sort_order);
+}
+
+export async function getPublishedTemplateBySlug(
+  slug: string
+): Promise<Template | null> {
+  const sb = createSupabaseAdminClient();
+  if (sb) {
+    const { data } = await sb
+      .from("templates")
+      .select("*")
+      .eq("slug", slug)
+      .eq("status", "published")
+      .is("deleted_at", null)
+      .maybeSingle();
+    return data ? mapSupabaseTemplate(data) : null;
+  }
+
+  const db = await readDb();
+  return (
+    (db.templates ?? INITIAL_SEED_STATE.templates ?? []).find(
+      (t) => t.slug === slug && t.status === "published" && !t.deleted_at
+    ) ?? null
+  );
+}
+
+export async function getAllTemplates(): Promise<Template[]> {
+  const sb = createSupabaseAdminClient();
+  if (sb) {
+    const { data, error } = await sb
+      .from("templates")
+      .select("*")
+      .is("deleted_at", null)
+      .order("updated_at", { ascending: false });
+    if (error) return [];
+    return (data ?? []).map(mapSupabaseTemplate);
+  }
+
+  const db = await readDb();
+  return (db.templates ?? INITIAL_SEED_STATE.templates ?? [])
+    .filter((t) => !t.deleted_at)
+    .sort(
+      (a, b) =>
+        new Date(b.updated_at).getTime() - new Date(a.updated_at).getTime()
+    );
+}
+
+export async function getTemplateById(id: string): Promise<Template | null> {
+  const sb = createSupabaseAdminClient();
+  if (sb) {
+    const { data } = await sb
+      .from("templates")
+      .select("*")
+      .eq("id", id)
+      .is("deleted_at", null)
+      .maybeSingle();
+    return data ? mapSupabaseTemplate(data) : null;
+  }
+
+  const db = await readDb();
+  return (
+    (db.templates ?? INITIAL_SEED_STATE.templates ?? []).find(
+      (t) => t.id === id && !t.deleted_at
+    ) ?? null
+  );
+}
+
+export async function upsertTemplate(
+  input: Omit<Template, "id" | "created_at" | "updated_at"> & { id?: string },
+  actorName: string
+): Promise<Template> {
+  const sb = createSupabaseAdminClient();
+  if (sb) {
+    const now = new Date().toISOString();
+    const { id, ...rest } = input;
+    let existingPublishedAt: string | null = null;
+    if (id) {
+      const { data: existing } = await sb
+        .from("templates")
+        .select("published_at")
+        .eq("id", id)
+        .maybeSingle();
+      existingPublishedAt = existing?.published_at ?? null;
+    }
+    const published_at =
+      input.status === "published"
+        ? existingPublishedAt ?? input.published_at ?? now
+        : existingPublishedAt;
+
+    const payload = { ...rest, published_at, updated_at: now };
+    const { data: savedRow, error } = id
+      ? await sb.from("templates").update(payload).eq("id", id).select("*").single()
+      : await sb.from("templates").insert(payload).select("*").single();
+
+    if (error || !savedRow) {
+      throw new Error(error?.message || "Failed to save template in Supabase");
+    }
+    await logSupabaseAudit(
+      actorName,
+      id ? "template.updated" : "template.created",
+      "template",
+      savedRow.id,
+      { title: savedRow.title, status: savedRow.status }
+    );
+    return mapSupabaseTemplate(savedRow);
+  }
+
+  let saved!: Template;
+  await writeDb((state) => {
+    const now = new Date().toISOString();
+    const list = state.templates ?? INITIAL_SEED_STATE.templates ?? [];
+    const existing = input.id ? list.find((t) => t.id === input.id) : undefined;
+    const slugConflict = list.find(
+      (t) => t.slug === input.slug && t.id !== input.id && !t.deleted_at
+    );
+    if (slugConflict) {
+      throw new Error(`A template with slug "${input.slug}" already exists.`);
+    }
+
+    const published_at =
+      input.status === "published"
+        ? existing?.published_at ?? input.published_at ?? now
+        : existing?.published_at ?? null;
+
+    if (existing) {
+      saved = {
+        ...existing,
+        ...input,
+        id: existing.id,
+        published_at,
+        updated_at: now,
+      };
+      return {
+        ...state,
+        templates: list.map((t) => (t.id === existing.id ? saved : t)),
+        audit_logs: appendAudit(
+          state,
+          actorName,
+          "template.updated",
+          "template",
+          saved.id,
+          { title: saved.title, status: saved.status }
+        ),
+      };
+    } else {
+      saved = {
+        ...input,
+        id: newId("tpl"),
+        published_at,
+        created_at: now,
+        updated_at: now,
+      };
+      return {
+        ...state,
+        templates: [saved, ...list],
+        audit_logs: appendAudit(
+          state,
+          actorName,
+          "template.created",
+          "template",
+          saved.id,
+          { title: saved.title, status: saved.status }
+        ),
+      };
+    }
+  });
+  return saved;
+}
+
+export async function deleteTemplate(
+  id: string,
+  actorName: string
+): Promise<void> {
+  const sb = createSupabaseAdminClient();
+  if (sb) {
+    const now = new Date().toISOString();
+    await sb
+      .from("templates")
+      .update({ deleted_at: now, status: "archived", updated_at: now })
+      .eq("id", id);
+    await logSupabaseAudit(actorName, "template.deleted", "template", id);
+    return;
+  }
+
+  await writeDb((state) => {
+    const list = state.templates ?? INITIAL_SEED_STATE.templates ?? [];
+    const target = list.find((t) => t.id === id);
+    if (!target) return state;
+    const now = new Date().toISOString();
+    return {
+      ...state,
+      templates: list.map((t) =>
+        t.id === id ? { ...t, deleted_at: now, status: "archived" } : t
+      ),
+      audit_logs: appendAudit(state, actorName, "template.deleted", "template", id, {
+        title: target.title,
+      }),
+    };
+  });
 }

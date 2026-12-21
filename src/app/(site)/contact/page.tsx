@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Mail, MapPin } from "lucide-react";
+import { Mail, MapPin, MessageCircle } from "lucide-react";
 import { ContactForm } from "@/components/site/ContactForm";
 import { ScrollReveal } from "@/components/site/ScrollReveal";
 import { getSiteSettings } from "@/lib/data/store";
@@ -12,8 +12,20 @@ export const metadata: Metadata = {
 
 export const dynamic = "force-dynamic";
 
-export default async function ContactPage() {
+export default async function ContactPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ template?: string }>;
+}) {
+  const { template } = await searchParams;
   const settings = await getSiteSettings();
+  const cleanWa = (settings.whatsapp_number || "8801540380805").replace(
+    /[^\d]/g,
+    ""
+  );
+  const waHref = `https://wa.me/${cleanWa}?text=${encodeURIComponent(
+    "Hi SpeedyLoop, I would like to discuss a project or workflow."
+  )}`;
 
   return (
     <div className="bg-paper py-16 sm:py-24">
@@ -50,6 +62,32 @@ export default async function ContactPage() {
               </div>
 
               <div className="flex items-start gap-3">
+                <MessageCircle className="mt-0.5 h-5 w-5 text-blue" />
+                <div>
+                  <p className="text-xs font-semibold tracking-wider text-muted uppercase">
+                    WhatsApp
+                  </p>
+                  <a
+                    href={waHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-0.5 block text-sm font-semibold text-ink hover:text-blue"
+                  >
+                    +{cleanWa}
+                  </a>
+                  <a
+                    href={waHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-glossy btn-glossy-sm mt-3"
+                  >
+                    <MessageCircle className="h-3.5 w-3.5" />
+                    Chat on WhatsApp
+                  </a>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-3">
                 <MapPin className="mt-0.5 h-5 w-5 text-blue" />
                 <div>
                   <p className="text-xs font-semibold tracking-wider text-muted uppercase">
@@ -62,7 +100,7 @@ export default async function ContactPage() {
           </div>
 
           <div className="rounded-2xl border border-border bg-paper p-6 sm:p-10 lg:col-span-7">
-            <ContactForm />
+            <ContactForm initialTemplate={template} />
           </div>
         </div>
       </div>

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Bot, CheckCircle2, GitBranch, Workflow } from "lucide-react";
+import { Bot, CheckCircle2, GitBranch, Globe, Workflow } from "lucide-react";
 import { GlowButton } from "@/components/site/GlowButton";
 import { WorkflowEstimator } from "@/components/site/WorkflowEstimator";
 import { ScrollReveal } from "@/components/site/ScrollReveal";
@@ -70,6 +70,27 @@ const SERVICES = [
     ],
     limitations:
       "Requires API or webhook availability from connected third-party tools; legacy systems without APIs are assessed case-by-case.",
+  },
+  {
+    id: "website-design-development",
+    icon: Globe,
+    badge: "Pillar 04",
+    title: "Website Design & Development",
+    summary:
+      "Whether you need a custom-engineered Next.js / React web application or a flexible WordPress website, we build fast, responsive, and easy-to-manage sites under one roof.",
+    outcomes: [
+      "Custom Web App Track: Next.js, React, TypeScript, Tailwind CSS & custom CMS",
+      "WordPress Track: Clean custom themes, WooCommerce / Elementor or block editor setup",
+      "Mobile-first responsiveness, SEO foundations & clean lead capture",
+    ],
+    examples: [
+      "Custom Next.js company site + private CMS dashboard",
+      "Custom React web application or interactive client portal",
+      "WordPress business website, landing page, or portfolio",
+      "Website redesign with modern UI/UX and speed optimization",
+    ],
+    limitations:
+      "Scope is agreed upfront between the Custom App track and WordPress track based on your budget, timeline, and maintenance preference.",
   },
 ];
 

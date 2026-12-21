@@ -9,6 +9,7 @@ import {
   Home,
   Info,
   Layers,
+  LayoutTemplate,
   Mail,
   X,
 } from "lucide-react";
@@ -16,12 +17,12 @@ import { cn } from "@/lib/utils";
 import { ThemeToggle } from "./ThemeToggle";
 import { useTheme } from "./ThemeProvider";
 import { GlowButton } from "./GlowButton";
-import { CommandPalette } from "./CommandPalette";
 
 const NAV_LINKS = [
   { href: "/", label: "Home", icon: Home },
   { href: "/services", label: "Services", icon: Layers },
   { href: "/projects", label: "Projects", icon: FolderKanban },
+  { href: "/templates", label: "Templates", icon: LayoutTemplate },
   { href: "/insights", label: "Insights", icon: BookOpen },
   { href: "/about", label: "About", icon: Info },
   { href: "/contact", label: "Contact", icon: Mail },
@@ -68,7 +69,7 @@ export function SiteHeader() {
           </Link>
 
           {/* Desktop Nav (no icons on desktop) */}
-          <nav className="hidden items-center gap-1 md:flex" aria-label="Primary">
+          <nav className="hidden items-center gap-0.5 md:flex" aria-label="Primary">
             {NAV_LINKS.map((item) => {
               const active =
                 item.href === "/"
@@ -79,10 +80,10 @@ export function SiteHeader() {
                   key={item.href}
                   href={item.href}
                   className={cn(
-                    "rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors",
+                    "rounded-full px-3 py-1.5 text-[13px] font-medium transition-colors",
                     active
-                      ? "bg-surface text-ink"
-                      : "text-muted hover:bg-surface/60 hover:text-ink"
+                      ? "bg-surface text-ink font-semibold"
+                      : "text-muted hover:text-ink"
                   )}
                 >
                   {item.label}
@@ -91,18 +92,16 @@ export function SiteHeader() {
             })}
           </nav>
 
-          {/* Desktop Right: Search + Theme Toggle + Glossy CTA */}
+          {/* Desktop Right: Theme Toggle + Glossy CTA */}
           <div className="hidden items-center gap-3 md:flex">
-            <CommandPalette />
             <ThemeToggle />
             <GlowButton href="/contact" size="sm">
               Get in Touch
             </GlowButton>
           </div>
 
-          {/* Mobile Right: Search + Theme Toggle + Advanced 2-line Hamburger */}
+          {/* Mobile Right: Theme Toggle + Advanced 2-line Hamburger */}
           <div className="flex items-center gap-2.5 md:hidden">
-            <CommandPalette />
             <ThemeToggle />
             <button
               type="button"

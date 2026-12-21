@@ -152,11 +152,40 @@ export interface ContactInquiry {
   updated_at: string;
 }
 
+export interface Template {
+  id: string;
+  title: string;
+  slug: string;
+  excerpt: string;
+  description?: string | null;
+  template_type:
+    | "Website Template"
+    | "AI Agent Template"
+    | "AI Automation Template";
+  price_usd: number;
+  price_bdt: number;
+  is_free: boolean;
+  status: PublishStatus;
+  featured: boolean;
+  sort_order: number;
+  cover_image_url?: string | null;
+  preview_url?: string | null;
+  included_items: string[];
+  tools: string[];
+  seo_title?: string | null;
+  meta_description?: string | null;
+  published_at?: string | null;
+  created_at: string;
+  updated_at: string;
+  deleted_at?: string | null;
+}
+
 export interface SiteSettings {
   company_name: string;
   tagline: string;
   description: string;
   contact_email: string;
+  whatsapp_number?: string;
   location: string;
   availability_note: string;
   social_links: {
@@ -202,6 +231,7 @@ export interface DatabaseState {
   media: MediaItem[];
   projects: Project[];
   posts: Post[];
+  templates?: Template[];
   inquiries: ContactInquiry[];
   settings: SiteSettings;
   audit_logs: AuditLog[];

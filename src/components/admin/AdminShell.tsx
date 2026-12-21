@@ -11,6 +11,7 @@ import {
   Image as ImageIcon,
   Inbox,
   LayoutDashboard,
+  LayoutTemplate,
   LogOut,
   PanelLeftClose,
   PanelLeftOpen,
@@ -28,6 +29,7 @@ import { useTheme } from "@/components/site/ThemeProvider";
 const NAV_ITEMS = [
   { href: "/admin", label: "Overview", icon: LayoutDashboard, exact: true },
   { href: "/admin/projects", label: "Projects", icon: FolderKanban },
+  { href: "/admin/templates", label: "Templates", icon: LayoutTemplate },
   { href: "/admin/posts", label: "Insights / Blog", icon: FileText },
   { href: "/admin/categories", label: "Categories", icon: Tag },
   { href: "/admin/tags", label: "Tags", icon: Tags },
