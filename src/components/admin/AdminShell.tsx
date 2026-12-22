@@ -120,7 +120,7 @@ export function AdminShell({
                     ? "/brand/logo-horizontal-white.svg"
                     : "/brand/logo-horizontal-color.svg"
                 }
-                alt="SpeedyLoop"
+                alt="KodexCanvas"
                 className="h-5 w-auto"
               />
             </Link>
@@ -182,12 +182,12 @@ export function AdminShell({
                     ? "/brand/logo-horizontal-white.svg"
                     : "/brand/logo-horizontal-color.svg"
                 }
-                alt="SpeedyLoop"
+                alt="KodexCanvas"
                 className="h-5 w-auto"
               />
             </Link>
             <span className="hidden text-xs font-medium text-muted lg:block">
-              SpeedyLoop Content & Operations Studio
+              KodexCanvas Content & Operations Studio
             </span>
           </div>
 

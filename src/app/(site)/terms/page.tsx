@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Terms of Use",
-  description: "Terms governing the use of the SpeedyLoop website.",
+  description: "Terms governing the use of the KodexCanvas website.",
 };
 
 export default function TermsPage() {
@@ -16,8 +16,8 @@ export default function TermsPage() {
 
         <div className="mt-8 space-y-6 text-base leading-relaxed text-ink/85">
           <p>
-            The content published on SpeedyLoop—including prototypes, research
-            notes, and articles—is provided for informational purposes. Unless
+            The content published on KodexCanvas—including prototypes, templates,
+            case studies, and articles—is provided for informational purposes. Unless
             explicitly stated in a separate written agreement, no material on this
             site constitutes a binding service guarantee.
           </p>

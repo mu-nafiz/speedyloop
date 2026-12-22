@@ -144,6 +144,9 @@ export interface ContactInquiry {
   company?: string | null;
   website?: string | null;
   project_type: string;
+  preferred_platform?: string | null;
+  budget?: string | null;
+  timeline?: string | null;
   message: string;
   consent_at: string;
   status: InquiryStatus;
@@ -160,8 +163,9 @@ export interface Template {
   description?: string | null;
   template_type:
     | "Website Template"
-    | "AI Agent Template"
-    | "AI Automation Template";
+    | "WordPress Theme"
+    | "WordPress Plugin"
+    | "UI Kit";
   price_usd: number;
   price_bdt: number;
   is_free: boolean;

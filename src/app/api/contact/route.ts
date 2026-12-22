@@ -42,6 +42,9 @@ export async function POST(request: Request) {
       company: parsed.data.company ?? null,
       website: parsed.data.website ?? null,
       project_type: parsed.data.project_type,
+      preferred_platform: parsed.data.preferred_platform ?? null,
+      budget: parsed.data.budget ?? null,
+      timeline: parsed.data.timeline ?? null,
       message: parsed.data.message,
       consent_at: new Date().toISOString(),
     });

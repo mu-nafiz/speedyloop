@@ -14,11 +14,11 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "SpeedyLoop — Practical AI Automation & Business Process Systems",
-    template: "%s | SpeedyLoop",
+    default: "KodexCanvas — Web Design, Web Development & SEO Studio",
+    template: "%s | KodexCanvas",
   },
   description:
-    "SpeedyLoop researches operational bottlenecks and builds practical AI automation, bounded AI agents, and business process systems for growing teams.",
+    "KodexCanvas designs, builds, redesigns, and optimizes websites and web applications—from custom Next.js/React builds to tailored WordPress websites and SEO foundations.",
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "any" },
@@ -30,24 +30,24 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: siteUrl,
-    siteName: "SpeedyLoop",
-    title: "SpeedyLoop — Practical AI Automation & Business Process Systems",
+    siteName: "KodexCanvas",
+    title: "KodexCanvas — Web Design, Web Development & SEO Studio",
     description:
-      "Practical AI automation, bounded AI agents, and business process systems built around real operational problems.",
+      "Thoughtful design. Reliable development. Custom Next.js/React apps, WordPress websites, redesigns, and SEO.",
     images: [
       {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "SpeedyLoop",
+        alt: "KodexCanvas",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "SpeedyLoop — Practical AI Automation & Business Process Systems",
+    title: "KodexCanvas — Web Design, Web Development & SEO Studio",
     description:
-      "Practical AI automation, bounded AI agents, and business process systems built around real operational problems.",
+      "Thoughtful design. Reliable development. Custom Next.js/React apps, WordPress websites, redesigns, and SEO.",
     images: ["/og-image.png"],
   },
 };

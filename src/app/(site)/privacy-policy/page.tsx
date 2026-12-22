@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
-  description: "How SpeedyLoop collects, uses, and protects inquiry information.",
+  description: "How KodexCanvas collects, uses, and protects inquiry information.",
 };
 
 export default function PrivacyPolicyPage() {
@@ -16,7 +16,7 @@ export default function PrivacyPolicyPage() {
 
         <div className="mt-8 space-y-6 text-base leading-relaxed text-ink/85">
           <p>
-            SpeedyLoop collects only the information you voluntarily provide when
+            KodexCanvas collects only the information you voluntarily provide when
             submitting a contact inquiry (such as your name, email address,
             company name, website, and project details).
           </p>
@@ -31,8 +31,8 @@ export default function PrivacyPolicyPage() {
           <p>
             You may request access to, correction of, or deletion of your inquiry
             records at any time by contacting us at{" "}
-            <a href="mailto:hello@speedyloop.com" className="text-blue underline">
-              hello@speedyloop.com
+            <a href="mailto:hello@kodexcanvas.com" className="text-blue underline">
+              hello@kodexcanvas.com
             </a>
             .
           </p>

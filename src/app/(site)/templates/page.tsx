@@ -6,7 +6,8 @@ import { ScrollReveal } from "@/components/site/ScrollReveal";
 export const metadata: Metadata = {
   title: "Templates",
   description:
-    "Ready-to-use Website Templates, AI Agent Templates, and AI Automation Templates built by SpeedyLoop.",
+    "Website Templates, WordPress Themes, WordPress Plugins, and UI Kits built by KodexCanvas.",
+  robots: { index: false, follow: false },
 };
 
 export const dynamic = "force-dynamic";
@@ -22,12 +23,12 @@ export default async function TemplatesPage() {
             Templates & Blueprints
           </span>
           <h1 className="mt-4 text-4xl font-bold tracking-tight text-ink sm:text-5xl">
-            Website, AI Agent & Automation Templates
+            Website Templates, WordPress Themes & UI Kits
           </h1>
           <p className="mt-4 max-w-2xl text-lg text-muted">
-            Production-structured starter templates and automation blueprints.
-            Switch between USD and BDT, preview what&apos;s included, and reach out
-            directly via WhatsApp or Email to purchase.
+            Production-ready website templates, WordPress themes & plugins, and
+            reusable UI kits. Switch between USD and BDT, preview what&apos;s
+            included, and message us directly on WhatsApp or Email to purchase.
           </p>
         </div>
       </section>

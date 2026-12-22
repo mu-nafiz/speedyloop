@@ -4,8 +4,8 @@ export const runtime = "edge";
 
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
-  const title = searchParams.get("title") || "SpeedyLoop";
-  const badge = searchParams.get("badge") || "AI Automation · Business Process Systems";
+  const title = searchParams.get("title") || "KodexCanvas";
+  const badge = searchParams.get("badge") || "Web Design · Web Development · SEO";
 
   return new ImageResponse(
     (
@@ -43,7 +43,7 @@ export async function GET(request: Request) {
                 backgroundColor: "#176bff",
               }}
             />
-            <span>SpeedyLoop</span>
+            <span>KodexCanvas</span>
           </div>
 
           <div
@@ -91,8 +91,8 @@ export async function GET(request: Request) {
             color: "rgba(255,255,255,0.65)",
           }}
         >
-          <span>Practical intelligence. Faster operations.</span>
-          <span style={{ color: "#60a5fa" }}>speedyloop.com</span>
+          <span>Thoughtful design. Reliable development.</span>
+          <span style={{ color: "#60a5fa" }}>kodexcanvas.com</span>
         </div>
       </div>
     ),

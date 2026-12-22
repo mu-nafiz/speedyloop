@@ -159,7 +159,7 @@ export default async function AdminOverviewPage() {
             General metrics
           </h1>
           <p className="mt-1 text-sm text-muted">
-            Real-time overview of SpeedyLoop CMS content, inquiries, and SEO health.
+            Real-time overview of KodexCanvas CMS content, inquiries, and SEO health.
           </p>
         </div>
 

@@ -31,7 +31,7 @@ export function TemplateDetailBuyBox({
 
   const cleanWa = (whatsappNumber || "8801540380805").replace(/[^\d]/g, "");
   const waMessage = encodeURIComponent(
-    `Hi SpeedyLoop, I would like to ${
+    `Hi KodexCanvas, I would like to ${
       isFree ? "get" : "purchase"
     } the template "${title}" (${priceText}). Please share the next steps.`
   );
@@ -39,7 +39,7 @@ export function TemplateDetailBuyBox({
 
   const mailSubject = encodeURIComponent(`Template Inquiry: ${title}`);
   const mailBody = encodeURIComponent(
-    `Hi SpeedyLoop,\n\nI would like to ${
+    `Hi KodexCanvas,\n\nI would like to ${
       isFree ? "get" : "purchase"
     } "${title}" (${priceText}).\n\nPlease let me know how to proceed.`
   );

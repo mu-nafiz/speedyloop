@@ -13,8 +13,8 @@ export default async function AdminTemplatesPage() {
         <div>
           <h1 className="text-2xl font-bold text-ink">Templates</h1>
           <p className="mt-1 text-sm text-muted">
-            Manage Website, AI Agent, and AI Automation templates with USD & BDT
-            pricing.
+            Manage Website Templates, WordPress Themes, WordPress Plugins, and UI
+            Kits with USD & BDT pricing.
           </p>
         </div>
         <Link href="/admin/templates/new" className="btn-glossy btn-glossy-sm">

@@ -7,7 +7,7 @@ import { promoteDueScheduledContent } from "@/lib/data/store";
 export const metadata: Metadata = {
   title: {
     default: "Admin CMS",
-    template: "%s | SpeedyLoop Admin",
+    template: "%s | KodexCanvas Admin",
   },
   robots: { index: false, follow: false },
 };

@@ -27,7 +27,7 @@ export async function generateMetadata({
 
   const dynamicOg = `/api/og?title=${encodeURIComponent(
     post.title
-  )}&badge=${encodeURIComponent("SpeedyLoop Insights")}`;
+  )}&badge=${encodeURIComponent("KodexCanvas Insights")}`;
 
   return {
     title: post.seo_title || post.title,
@@ -92,7 +92,7 @@ export default async function ArticleDetailPage({
     },
     publisher: {
       "@type": "Organization",
-      name: "SpeedyLoop",
+      name: "KodexCanvas",
     },
   };
 
@@ -221,7 +221,7 @@ export default async function ArticleDetailPage({
           <div>
             <h3 className="text-lg font-bold">Want to discuss this topic?</h3>
             <p className="mt-1 text-sm text-white/75">
-              Reach out if you&apos;re designing a workflow or agent system.
+              Reach out if you&apos;re planning a website, redesign, or SEO upgrade.
             </p>
           </div>
           <GlowButton href="/contact" className="shrink-0">

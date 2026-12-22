@@ -5,26 +5,30 @@ import { AnimatedFooterWordmark } from "./AnimatedFooterWordmark";
 
 export function SiteFooter({ settings }: { settings: SiteSettings }) {
   const year = new Date().getFullYear();
+  const cleanWa = (settings.whatsapp_number || "8801540380805").replace(
+    /[^\d]/g,
+    ""
+  );
 
   const socials = [
     {
       name: "GitHub",
-      href: settings.social_links.github || "https://github.com/speedyloop",
+      href: settings.social_links.github || "https://github.com/kodexcanvas",
       icon: Github,
     },
     {
       name: "LinkedIn",
-      href: settings.social_links.linkedin || "https://linkedin.com/company/speedyloop",
+      href: settings.social_links.linkedin || "https://linkedin.com/company/kodexcanvas",
       icon: Linkedin,
     },
     {
       name: "Instagram",
-      href: settings.social_links.instagram || "https://instagram.com/speedyloop",
+      href: settings.social_links.instagram || "https://instagram.com/kodexcanvas",
       icon: Instagram,
     },
     {
       name: "Facebook",
-      href: settings.social_links.facebook || "https://facebook.com/speedyloop",
+      href: settings.social_links.facebook || "https://facebook.com/kodexcanvas",
       icon: Facebook,
     },
   ];
@@ -34,17 +38,17 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
       <div className="mx-auto max-w-7xl px-4 pt-16 pb-8 sm:px-6 lg:px-8">
         <div className="grid gap-12 border-b border-white/10 pb-14 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <Link href="/" className="inline-block" aria-label="SpeedyLoop Home">
+            <Link href="/" className="inline-block" aria-label="KodexCanvas Home">
               <img
                 src="/brand/logo-horizontal-white.svg"
-                alt="SpeedyLoop"
+                alt="KodexCanvas"
                 className="h-7 w-auto"
               />
             </Link>
-            <p className="mt-5 max-w-md text-sm leading-relaxed text-white/70">
+            <p className="mt-5 max-w-md text-sm leading-relaxed text-white/75">
               {settings.description}
             </p>
-            <p className="mt-4 text-xs text-white/50">{settings.location}</p>
+            <p className="mt-4 text-xs text-white/60">Remote collaboration</p>
 
             {/* Glossy Pill Social Icon Buttons */}
             <div className="mt-6 flex flex-wrap items-center gap-3">
@@ -69,7 +73,7 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
 
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-7">
             <div>
-              <h3 className="text-xs font-semibold tracking-wider text-white/50 uppercase">
+              <h3 className="text-xs font-semibold tracking-wider text-white/60 uppercase">
                 Navigation
               </h3>
               <ul className="mt-4 space-y-2.5 text-sm text-white/80">
@@ -86,11 +90,6 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
                 <li>
                   <Link href="/projects" className="hover:text-white">
                     Projects
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/templates" className="hover:text-white">
-                    Templates
                   </Link>
                 </li>
                 <li>
@@ -112,46 +111,35 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
             </div>
 
             <div>
-              <h3 className="text-xs font-semibold tracking-wider text-white/50 uppercase">
-                Capabilities
+              <h3 className="text-xs font-semibold tracking-wider text-white/60 uppercase">
+                Services
               </h3>
               <ul className="mt-4 space-y-2.5 text-sm text-white/80">
                 <li>
-                  <Link href="/services#ai-automation" className="hover:text-white">
-                    AI Automation
+                  <Link href="/services/custom-web-development" className="hover:text-white">
+                    Custom Web Dev
                   </Link>
                 </li>
                 <li>
-                  <Link href="/services#ai-agents" className="hover:text-white">
-                    AI Agents
+                  <Link href="/services/wordpress-development" className="hover:text-white">
+                    WordPress Dev
                   </Link>
                 </li>
                 <li>
-                  <Link
-                    href="/services#business-process-automation"
-                    className="hover:text-white"
-                  >
-                    Process Automation
+                  <Link href="/services/website-redesign" className="hover:text-white">
+                    Website Redesign
                   </Link>
                 </li>
                 <li>
-                  <Link
-                    href="/services#website-design-development"
-                    className="hover:text-white"
-                  >
-                    Website Design & Dev
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/templates" className="hover:text-white">
-                    Templates Store
+                  <Link href="/services/seo" className="hover:text-white">
+                    SEO Services
                   </Link>
                 </li>
               </ul>
             </div>
 
             <div>
-              <h3 className="text-xs font-semibold tracking-wider text-white/50 uppercase">
+              <h3 className="text-xs font-semibold tracking-wider text-white/60 uppercase">
                 Connect & Legal
               </h3>
               <ul className="mt-4 space-y-2.5 text-sm text-white/80">
@@ -165,12 +153,12 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
                 </li>
                 <li>
                   <a
-                    href={`https://wa.me/${(settings.whatsapp_number || "8801540380805").replace(/[^\d]/g, "")}`}
+                    href={`https://wa.me/${cleanWa}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="hover:text-white"
                   >
-                    WhatsApp: +{(settings.whatsapp_number || "8801540380805").replace(/[^\d]/g, "")}
+                    WhatsApp: +{cleanWa}
                   </a>
                 </li>
                 <li>
@@ -188,12 +176,12 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
           </div>
         </div>
 
-        <div className="flex flex-col items-start justify-between gap-4 py-6 text-xs text-white/50 sm:flex-row sm:items-center">
+        <div className="flex flex-col items-start justify-between gap-4 py-6 text-xs text-white/60 sm:flex-row sm:items-center">
           <p>© {year} {settings.company_name}. All rights reserved.</p>
-          <p>Practical intelligence. Faster operations. Better business workflows.</p>
+          <p>Thoughtful design. Reliable development. Better digital experiences.</p>
         </div>
 
-        {/* Continuous Animated Oversized Footer Wordmark */}
+        {/* Full-width Responsive Oversized Footer Wordmark */}
         <AnimatedFooterWordmark />
       </div>
     </footer>

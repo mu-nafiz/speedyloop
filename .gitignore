@@ -1,8 +1,8 @@
 # dependencies
 /node_modules
 /.pnp
-/SpeedyLoop_Documentation
-/SpeedyLoop_Logo_Package
+/KodexCanvas_Documentation
+/KodexCanvas_Logo_Package
 .pnp.*
 
 # next.js

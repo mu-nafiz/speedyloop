@@ -14,8 +14,9 @@ import type { Template } from "@/types/cms";
 const TYPES: Array<"All" | Template["template_type"]> = [
   "All",
   "Website Template",
-  "AI Agent Template",
-  "AI Automation Template",
+  "WordPress Theme",
+  "WordPress Plugin",
+  "UI Kit",
 ];
 
 export function TemplatesCatalog({ templates }: { templates: Template[] }) {

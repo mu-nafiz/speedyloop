@@ -130,7 +130,10 @@ export const contactInquirySchema = z.object({
   email: z.string().trim().email("Please enter a valid email address").max(140),
   company: z.string().trim().max(120).optional().nullable(),
   website: optionalUrl,
-  project_type: z.string().trim().min(2, "Please select an area of interest").max(100),
+  project_type: z.string().trim().min(2, "Please select a service").max(100),
+  preferred_platform: z.string().trim().max(80).optional().nullable(),
+  budget: z.string().trim().max(80).optional().nullable(),
+  timeline: z.string().trim().max(80).optional().nullable(),
   message: z
     .string()
     .trim()
@@ -176,8 +179,9 @@ export const templateInputSchema = z.object({
   description: z.string().trim().optional().nullable(),
   template_type: z.enum([
     "Website Template",
-    "AI Agent Template",
-    "AI Automation Template",
+    "WordPress Theme",
+    "WordPress Plugin",
+    "UI Kit",
   ]),
   price_usd: z.number().min(0).max(100000).default(0),
   price_bdt: z.number().int().min(0).max(10000000).default(0),

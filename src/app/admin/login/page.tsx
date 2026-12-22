@@ -42,7 +42,7 @@ export default function AdminLoginPage() {
         <div className="flex items-center justify-between">
           <img
             src="/brand/logo-horizontal-color.svg"
-            alt="SpeedyLoop"
+            alt="KodexCanvas"
             className="h-6 w-auto"
           />
           <span className="inline-flex items-center gap-1 rounded-full bg-surface px-2.5 py-1 text-xs font-semibold text-muted">
@@ -53,8 +53,8 @@ export default function AdminLoginPage() {
 
         <h1 className="mt-6 text-2xl font-bold text-ink">Sign in to CMS</h1>
         <p className="mt-1.5 text-sm text-muted">
-          Private workspace for managing SpeedyLoop projects, articles, and
-          inquiries.
+          Private workspace for managing KodexCanvas projects, templates,
+          articles, and inquiries.
         </p>
 
         {error && (

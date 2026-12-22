@@ -10,8 +10,9 @@ import type { MediaItem, PublishStatus, Template } from "@/types/cms";
 
 const TEMPLATE_TYPES: Template["template_type"][] = [
   "Website Template",
-  "AI Agent Template",
-  "AI Automation Template",
+  "WordPress Theme",
+  "WordPress Plugin",
+  "UI Kit",
 ];
 
 export function TemplateForm({

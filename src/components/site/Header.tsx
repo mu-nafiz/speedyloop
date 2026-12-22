@@ -9,7 +9,6 @@ import {
   Home,
   Info,
   Layers,
-  LayoutTemplate,
   Mail,
   X,
 } from "lucide-react";
@@ -22,7 +21,6 @@ const NAV_LINKS = [
   { href: "/", label: "Home", icon: Home },
   { href: "/services", label: "Services", icon: Layers },
   { href: "/projects", label: "Projects", icon: FolderKanban },
-  { href: "/templates", label: "Templates", icon: LayoutTemplate },
   { href: "/insights", label: "Insights", icon: BookOpen },
   { href: "/about", label: "About", icon: Info },
   { href: "/contact", label: "Contact", icon: Mail },
@@ -55,7 +53,7 @@ export function SiteHeader() {
           <Link
             href="/"
             className="flex items-center gap-2 focus-visible:outline-none"
-            aria-label="SpeedyLoop Home"
+            aria-label="KodexCanvas Home"
           >
             <img
               src={
@@ -63,7 +61,7 @@ export function SiteHeader() {
                   ? "/brand/logo-horizontal-white.svg"
                   : "/brand/logo-horizontal-color.svg"
               }
-              alt="SpeedyLoop"
+              alt="KodexCanvas"
               className="h-7 w-auto"
             />
           </Link>
@@ -96,7 +94,7 @@ export function SiteHeader() {
           <div className="hidden items-center gap-3 md:flex">
             <ThemeToggle />
             <GlowButton href="/contact" size="sm">
-              Get in Touch
+              Discuss Your Project
             </GlowButton>
           </div>
 
@@ -203,7 +201,7 @@ export function SiteHeader() {
               onClick={() => setMobileOpen(false)}
               className="w-full"
             >
-              Start a Conversation
+              Discuss Your Project
             </GlowButton>
           </div>
         </aside>

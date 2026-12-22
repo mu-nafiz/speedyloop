@@ -1,181 +1,210 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import {
   ArrowRight,
-  Bot,
+  CalendarCheck,
   CheckCircle2,
-  Cpu,
-  GitBranch,
+  Code2,
   Globe,
   Layers,
   MessageCircle,
+  Palette,
+  Search,
   ShieldCheck,
   Sparkles,
-  Workflow,
-  XCircle,
 } from "lucide-react";
 import {
   getCategories,
   getPublishedPosts,
   getPublishedProjects,
-  getPublishedTemplates,
   getSiteSettings,
 } from "@/lib/data/store";
 import { formatDate } from "@/lib/utils";
 import { GlowButton } from "@/components/site/GlowButton";
 import { ScrollReveal } from "@/components/site/ScrollReveal";
 import { FaqAccordion, type FaqItem } from "@/components/site/FaqAccordion";
-import { WorkflowEstimator } from "@/components/site/WorkflowEstimator";
+
+export const metadata: Metadata = {
+  title: "KodexCanvas | Web Design, Development & SEO",
+  description:
+    "Build a website that works as hard as your business. KodexCanvas designs and develops custom Next.js websites, WordPress websites, redesigns, and SEO foundations.",
+  alternates: { canonical: "/" },
+};
 
 export const dynamic = "force-dynamic";
 
+const VALUE_POINTS = [
+  {
+    title: "Make the value clear",
+    description:
+      "Communicate what you do, who you help, and why it matters within seconds.",
+  },
+  {
+    title: "Create a better experience",
+    description:
+      "Make every page easy to navigate and comfortable to read across desktop and mobile.",
+  },
+  {
+    title: "Build for what comes next",
+    description:
+      "Choose a platform and structure that can support your next stage without constant rework.",
+  },
+];
+
 const SERVICE_PILLARS = [
   {
-    id: "ai-automation",
-    title: "AI Automation",
+    id: "custom-web-development",
+    href: "/services/custom-web-development",
+    cta: "Explore Custom Development",
+    title: "Custom Web Development",
     description:
-      "Turn unstructured emails, documents, and intake requests into validated, structured data connected to your existing tools.",
-    outcomes: [
-      "Schema-validated extraction instead of fragile copy-paste",
-      "Confidence routing with human review for edge cases",
-      "Full traceability from source input to action",
-    ],
-    icon: Workflow,
+      "Purpose-built websites and web applications using Next.js and React for experiences that need more flexibility, custom functionality, or integrations.",
+    icon: Code2,
     accent: "bg-blue-soft text-blue",
   },
   {
-    id: "ai-agents",
-    title: "AI Agents",
+    id: "wordpress-development",
+    href: "/services/wordpress-development",
+    cta: "Explore WordPress Development",
+    title: "WordPress Development",
     description:
-      "Bounded, tool-using agents designed around narrow permissions, verified internal knowledge, and explicit approval gates.",
-    outcomes: [
-      "Read-first, draft-second operational workflows",
-      "Citation-backed answers grounded in your SOPs",
-      "Strict tool schemas and no silent external writes",
-    ],
-    icon: Bot,
+      "Manageable, professionally designed WordPress websites for businesses that need flexibility and control over everyday content.",
+    icon: Globe,
     accent: "bg-ink text-paper",
   },
   {
-    id: "business-process-automation",
-    title: "Business Process Automation",
+    id: "website-redesign",
+    href: "/services/website-redesign",
+    cta: "Explore Website Redesign",
+    title: "Website Redesign",
     description:
-      "Map and connect fragmented operational steps across forms, spreadsheets, CRMs, and webhooks with deterministic reliability.",
-    outcomes: [
-      "Deterministic code where exact rules apply",
-      "Idempotent syncs, retries, and clear exception queues",
-      "Reduced manual handoffs across team tools",
-    ],
-    icon: GitBranch,
+      "Turn an outdated or underperforming website into a clearer, more usable experience — while planning carefully for content and search visibility.",
+    icon: Palette,
     accent: "bg-yellow/25 text-ink",
   },
   {
-    id: "website-design-development",
-    title: "Website Design & Development",
+    id: "seo",
+    href: "/services/seo",
+    cta: "Explore SEO Services",
+    title: "SEO Services",
     description:
-      "Modern, responsive websites built to fit your needs—choose between custom Next.js / React web applications or tailored WordPress sites.",
-    outcomes: [
-      "Custom Web Apps: Next.js, React, TypeScript & custom CMS",
-      "WordPress Track: Custom themes, speed & easy content editing",
-      "Mobile-first UI/UX, SEO structure & conversion-focused flows",
-    ],
-    icon: Globe,
+      "Build a stronger search foundation with technical improvements, on-page optimization, and a website structure search engines can understand.",
+    icon: Search,
     accent: "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400",
+  },
+];
+
+const DELIVERY_DAYS = [
+  {
+    day: "Day 1 — Align",
+    detail: "Confirm goals, pages, content, references, and project scope.",
+  },
+  {
+    day: "Day 2 — Design",
+    detail: "Shape the visual direction and page structure.",
+  },
+  {
+    day: "Days 3–4 — Build",
+    detail: "Develop responsive pages and configure agreed functionality.",
+  },
+  {
+    day: "Day 5 — Review & Launch",
+    detail: "Complete checks, apply agreed final revisions, and prepare launch.",
   },
 ];
 
 const PROCESS_STEPS = [
   {
     step: "01",
-    title: "Research",
+    title: "Discover",
     description:
-      "Study the real workflow, edge cases, failure modes, and where staff actually lose time.",
+      "We learn about your business, audience, goals, and the problem your website needs to solve.",
   },
   {
     step: "02",
-    title: "Map",
+    title: "Plan",
     description:
-      "Separate deterministic rules from steps that genuinely require AI judgment or human approval.",
+      "We define the scope, platform, page structure, content needs, and delivery milestones.",
   },
   {
     step: "03",
-    title: "Build",
+    title: "Design",
     description:
-      "Implement typed integrations, schema validation, and clean operator interfaces.",
+      "We create a clear visual direction and user experience aligned with your brand.",
   },
   {
     step: "04",
-    title: "Test",
+    title: "Build",
     description:
-      "Evaluate against real messy inputs, duplicate events, and missing fields before launch.",
+      "We develop the website, configure the agreed features, and keep the implementation maintainable.",
   },
   {
     step: "05",
-    title: "Improve",
+    title: "Validate",
     description:
-      "Monitor exceptions and refine thresholds based on observed operational behavior.",
-  },
-];
-
-const COMPARISON_ROWS = [
-  {
-    typical: "Fragile no-code chains that break silently on missing fields",
-    speedyloop: "Schema-validated payloads with explicit exception queues",
+      "We review responsive layouts, key interactions, forms, content, and technical basics.",
   },
   {
-    typical: "Unbounded AI agents with direct write access to live systems",
-    speedyloop: "Read-first, draft-second agents with human approval checkpoints",
-  },
-  {
-    typical: "AI forced into steps where simple code is faster and exact",
-    speedyloop: "Deterministic rules first; AI reserved for unstructured inputs",
-  },
-  {
-    typical: "Black-box outputs with no trace of why a decision happened",
-    speedyloop: "Full audit trail linking source inputs to routed actions",
+    step: "06",
+    title: "Launch & Handover",
+    description:
+      "We prepare the website for launch and explain how to manage and maintain it.",
   },
 ];
 
 const HOME_FAQS: FaqItem[] = [
   {
-    question: "What types of work does SpeedyLoop focus on right now?",
+    question: "How quickly can you build my website?",
     answer:
-      "SpeedyLoop focuses on three core areas: AI Automation (turning unstructured emails, forms, and documents into structured workflows), bounded AI Agents (internal assistants grounded in verified SOPs), and Business Process Automation (connecting tools reliably with deterministic code and exception handling).",
+      "Eligible standard business websites can be delivered in as little as 4–5 days when scope, content, assets, and feedback are ready. More complex websites and custom applications require a tailored timeline.",
   },
   {
-    question: "How do you prevent AI hallucinations or silent automation errors?",
+    question: "Should I choose WordPress or custom Next.js development?",
     answer:
-      "We never rely on raw, unvalidated model outputs for operational actions. Every AI step is wrapped in strict schema validation, confidence checks, and human-in-the-loop review queues for ambiguous or high-impact cases. Where exact logic works, we use deterministic code instead of AI.",
+      "It depends on your requirements. WordPress is often suitable for content-managed business websites. Custom Next.js/React is better suited to projects that need tailored application behavior, interfaces, or integrations. We help you decide during discovery.",
   },
   {
-    question: "Do we need to replace our existing tools to work with you?",
+    question: "Can you redesign my existing website?",
     answer:
-      "No. Our systems are designed to sit cleanly between the tools your team already uses—such as email inboxes, web forms, spreadsheets, CRMs, or databases—eliminating manual copy-paste and reconciliation without forcing a disruptive migration.",
+      "Yes. We can review the current structure, design, usability, responsiveness, and SEO considerations before recommending a redesign scope.",
   },
   {
-    question: "How does a typical project start?",
+    question: "Do you provide SEO services?",
     answer:
-      "We start with a discovery conversation and workflow research. Before writing production code, we map your current process, identify edge cases and failure modes, and define clear boundaries for what should be automated versus reviewed by your team.",
+      "Yes. Services can include technical SEO foundations, on-page optimization, metadata, and agreed implementation. Ongoing content or link-building work must be scoped separately.",
   },
   {
-    question: "Are the projects listed on the site live client deployments?",
+    question: "Will I be able to update my website?",
     answer:
-      "We label every project honestly—whether it is an internal build, a prototype, a research experiment, or a client engagement. We never invent client logos, testimonials, or fabricated ROI numbers.",
+      "We plan the content-editing experience around the chosen platform. WordPress offers a familiar CMS workflow; custom projects can include an agreed content management solution where needed.",
+  },
+  {
+    question: "Do you guarantee Google rankings?",
+    answer:
+      "No. We implement sound SEO practices and can measure agreed improvements, but no agency can responsibly guarantee a specific ranking.",
+  },
+  {
+    question: "What happens after launch?",
+    answer:
+      "We provide the handover and support described in your project agreement. Ongoing maintenance is available only where separately agreed.",
   },
 ];
 
 export default async function HomePage() {
-  const [projects, posts, templates, categories, settings] = await Promise.all([
+  const [projects, posts, categories, settings] = await Promise.all([
     getPublishedProjects({ featuredOnly: true }),
     getPublishedPosts(),
-    getPublishedTemplates({ featuredOnly: true }),
     getCategories(),
     getSiteSettings(),
   ]);
 
   const featuredProjects = projects.slice(0, 3);
-  const featuredTemplates = templates.slice(0, 3);
   const recentPosts = posts.slice(0, 3);
   const categoryMap = new Map(categories.map((c) => [c.id, c.name]));
+  const cleanWa = (settings.whatsapp_number || "8801540380805").replace(
+    /[^\d]/g,
+    ""
+  );
 
   const organizationJsonLd = {
     "@context": "https://schema.org",
@@ -193,7 +222,7 @@ export default async function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
       />
 
-      {/* 1. Hero with Animated Background */}
+      {/* Section 1 — Hero */}
       <section className="relative overflow-hidden border-b border-border bg-surface/60 py-20 sm:py-28">
         <div
           aria-hidden="true"
@@ -207,26 +236,37 @@ export default async function HomePage() {
           aria-hidden="true"
           className="hero-orb-b pointer-events-none absolute top-16 right-1/5 h-[320px] w-[320px] rounded-full bg-yellow/15 blur-[95px]"
         />
+
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-3xl text-center">
-            <span className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3.5 py-1 text-xs font-semibold tracking-wide text-ink uppercase">
+            <span className="inline-flex items-center gap-2 rounded-full border border-border bg-paper px-3.5 py-1 text-xs font-semibold tracking-wide text-ink uppercase">
               <span className="h-2 w-2 rounded-full bg-blue" />
-              AI Automation · AI Agents · Process Systems
+              Web Design · Web Development · SEO
             </span>
 
             <h1 className="mt-6 text-4xl font-bold tracking-tight text-ink sm:text-6xl sm:leading-[1.08]">
-              Practical automation built around real business workflows.
+              Your Business Deserves More Than Just a Website.
             </h1>
 
-            <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-muted sm:text-xl">
-              SpeedyLoop researches operational bottlenecks and designs reliable
-              AI automation, bounded AI agents, and business process systems that
-              reduce repetitive work without sacrificing control.
+            <p className="mt-5 text-lg font-semibold text-blue sm:text-xl">
+              Launch a high-quality business website in as little as 4–5 days.
+            </p>
+
+            <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
+              We design and build strategic, conversion-focused websites that
+              help your business earn trust, explain its value, and turn more
+              visitors into meaningful inquiries — using WordPress or custom
+              Next.js development.
             </p>
 
             <div className="mt-9 flex flex-col items-center justify-center gap-3.5 sm:flex-row">
-              <GlowButton href="/contact" size="lg" variant="primary" className="w-full sm:w-auto">
-                Discuss a Workflow
+              <GlowButton
+                href="/contact"
+                size="lg"
+                variant="primary"
+                className="w-full sm:w-auto"
+              >
+                Discuss Your Project
               </GlowButton>
               <GlowButton
                 href="/projects"
@@ -235,44 +275,48 @@ export default async function HomePage() {
                 icon={<ArrowRight className="h-4 w-4 shrink-0" />}
                 className="w-full sm:w-auto"
               >
-                Explore Projects
+                Explore Our Work
               </GlowButton>
             </div>
+
+            <p className="mx-auto mt-4 max-w-xl text-xs leading-relaxed text-muted">
+              Fast delivery for clearly scoped business websites. Advanced
+              websites and custom applications are estimated after discovery.
+            </p>
           </div>
 
-          {/* Wide Hero Visual Panel */}
+          {/* Illustrative Studio Preview Panel */}
           <ScrollReveal delayMs={120}>
             <div className="mt-16 overflow-hidden rounded-2xl border border-border bg-dark-surface p-6 text-white sm:p-10">
               <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
                 <div className="lg:col-span-7">
                   <p className="text-xs font-semibold tracking-wider text-blue-soft uppercase">
-                    Engineering Principle
+                    Right-Fit Approach
                   </p>
                   <h2 className="mt-3 text-2xl font-bold tracking-tight sm:text-3xl">
-                    Deterministic code where rules are exact. AI where inputs are
-                    unstructured.
+                    WordPress for everyday content control. Custom Next.js when
+                    your project needs more.
                   </h2>
-                  <p className="mt-4 max-w-xl text-sm leading-relaxed text-white/75 sm:text-base">
-                    Every SpeedyLoop system is designed with strict schema
-                    validation, auditability, and human-in-the-loop checkpoints—so
-                    teams can trust what runs in production.
+                  <p className="mt-4 max-w-xl text-sm leading-relaxed text-white/80 sm:text-base">
+                    Every engagement starts with your requirements, budget, and
+                    editing workflow—never a forced technology stack.
                   </p>
                 </div>
                 <div className="grid gap-3 sm:grid-cols-2 lg:col-span-5">
                   <div className="rounded-xl border border-white/10 bg-white/5 p-5">
                     <ShieldCheck className="h-5 w-5 text-yellow" />
-                    <p className="mt-3 text-sm font-semibold">Bounded Permissions</p>
-                    <p className="mt-1 text-xs leading-relaxed text-white/70">
-                      Agents operate within typed read/draft tools and explicit
-                      approval gates.
+                    <p className="mt-3 text-sm font-semibold">Clear Scope</p>
+                    <p className="mt-1 text-xs leading-relaxed text-white/75">
+                      Defined pages, platform choice, and responsibilities before
+                      development begins.
                     </p>
                   </div>
                   <div className="rounded-xl border border-white/10 bg-white/5 p-5">
                     <Layers className="h-5 w-5 text-blue-soft" />
-                    <p className="mt-3 text-sm font-semibold">Exception Visibility</p>
-                    <p className="mt-1 text-xs leading-relaxed text-white/70">
-                      Ambiguous inputs and failed webhooks surface clearly instead
-                      of failing silently.
+                    <p className="mt-3 text-sm font-semibold">SEO-Aware Build</p>
+                    <p className="mt-1 text-xs leading-relaxed text-white/75">
+                      Clean headings, mobile responsiveness, and technical
+                      metadata built in from day one.
                     </p>
                   </div>
                 </div>
@@ -282,65 +326,71 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 2. Problem / Approach Split */}
+      {/* Section 2 — Problem / Value Proposition */}
       <section className="border-b border-border bg-surface py-20 sm:py-24">
         <ScrollReveal>
-          <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
-            <div className="lg:col-span-5">
-              <span className="inline-block rounded-full border border-border bg-paper px-3 py-1 text-xs font-semibold text-muted">
-                The Problem We Solve
-              </span>
-              <h2 className="mt-4 text-3xl font-bold tracking-tight text-ink sm:text-4xl">
-                Most teams don&apos;t need flashy AI demos. They need fewer manual
-                handoffs.
-              </h2>
-            </div>
-            <div className="space-y-5 text-base leading-relaxed text-ink/85 lg:col-span-7">
-              <p>
-                Growing operations often run on scattered inboxes, spreadsheets,
-                and repetitive copy-paste between tools. Generic automation
-                templates break the moment an email is incomplete or a customer
-                formats a request differently.
-              </p>
-              <p>
-                SpeedyLoop starts by studying your actual operational bottlenecks,
-                mapping where rules are deterministic versus where language
-                understanding helps, and building maintainable systems your team
-                can inspect and control.
-              </p>
-              <div className="pt-2">
-                <GlowButton
-                  href="/about"
-                  size="sm"
-                  variant="secondary"
-                  icon={<ArrowRight className="h-3.5 w-3.5" />}
-                >
-                  How SpeedyLoop Operates
-                </GlowButton>
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="grid gap-12 lg:grid-cols-12">
+              <div className="lg:col-span-5">
+                <span className="inline-block rounded-full border border-border bg-paper px-3 py-1 text-xs font-semibold text-muted uppercase">
+                  More Than A Digital Brochure
+                </span>
+                <h2 className="mt-4 text-3xl font-bold tracking-tight text-ink sm:text-4xl">
+                  Your website should move your business forward.
+                </h2>
+              </div>
+              <div className="space-y-4 text-base leading-relaxed text-ink/85 lg:col-span-7">
+                <p>
+                  A website should do more than look good. It should make your
+                  offer easier to understand, give visitors confidence, and guide
+                  them toward the next step.
+                </p>
+                <p>
+                  KodexCanvas brings strategy, thoughtful design, and reliable
+                  development together to create websites built around real
+                  business needs.
+                </p>
+                <div className="grid gap-4 pt-4 sm:grid-cols-3">
+                  {VALUE_POINTS.map((vp) => (
+                    <div
+                      key={vp.title}
+                      className="rounded-xl border border-border bg-paper p-4"
+                    >
+                      <h3 className="text-sm font-bold text-ink">{vp.title}</h3>
+                      <p className="mt-1.5 text-xs leading-relaxed text-muted">
+                        {vp.description}
+                      </p>
+                    </div>
+                  ))}
+                </div>
               </div>
             </div>
           </div>
         </ScrollReveal>
       </section>
 
-      {/* 3. Service Pillars */}
+      {/* Section 3 — Services (4 Pillars) */}
       <section className="border-b border-border bg-paper py-20 sm:py-24">
         <ScrollReveal>
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-              <div>
-                <span className="inline-block rounded-full border border-border bg-surface px-3 py-1 text-xs font-semibold text-muted">
-                  Core Capabilities
+              <div className="max-w-2xl">
+                <span className="inline-block rounded-full border border-border bg-surface px-3 py-1 text-xs font-semibold text-muted uppercase">
+                  What We Do
                 </span>
                 <h2 className="mt-3 text-3xl font-bold tracking-tight text-ink sm:text-4xl">
-                  Focused on four practical pillars
+                  The right digital solution for your next move.
                 </h2>
+                <p className="mt-3 text-base text-muted">
+                  From a new business website to a custom digital platform, we
+                  help you choose the right approach and build it with care.
+                </p>
               </div>
               <Link
                 href="/services"
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-blue hover:underline"
+                className="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-blue hover:underline"
               >
-                View all service details
+                View all services
                 <ArrowRight className="h-4 w-4" />
               </Link>
             </div>
@@ -365,24 +415,13 @@ export default async function HomePage() {
                       <p className="mt-3 text-sm leading-relaxed text-muted">
                         {pillar.description}
                       </p>
-                      <ul className="mt-6 space-y-2.5 border-t border-border pt-5">
-                        {pillar.outcomes.map((item) => (
-                          <li
-                            key={item}
-                            className="flex items-start gap-2.5 text-sm text-ink/85"
-                          >
-                            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-blue" />
-                            <span>{item}</span>
-                          </li>
-                        ))}
-                      </ul>
                     </div>
-                    <div className="mt-7">
+                    <div className="mt-7 border-t border-border pt-4">
                       <Link
-                        href={`/services#${pillar.id}`}
+                        href={pillar.href}
                         className="inline-flex items-center gap-1.5 text-sm font-semibold text-ink hover:text-blue"
                       >
-                        Learn more
+                        {pillar.cta}
                         <ArrowRight className="h-4 w-4" />
                       </Link>
                     </div>
@@ -394,87 +433,168 @@ export default async function HomePage() {
         </ScrollReveal>
       </section>
 
-      {/* 4. Architecture & Reliability Comparison */}
+      {/* Section 4 — Platform Decision */}
       <section className="border-b border-border bg-surface py-20 sm:py-24">
         <ScrollReveal>
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="max-w-2xl">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-paper px-3 py-1 text-xs font-semibold text-muted">
-                <Cpu className="h-3.5 w-3.5 text-blue" />
-                System Design Philosophy
+              <span className="inline-block rounded-full border border-border bg-paper px-3 py-1 text-xs font-semibold text-muted uppercase">
+                The Right Fit, Not The Trend
               </span>
               <h2 className="mt-4 text-3xl font-bold tracking-tight text-ink sm:text-4xl">
-                Built for edge cases, not just happy-path demos
+                WordPress or custom development? We help you choose.
               </h2>
               <p className="mt-3 text-base text-muted">
-                Real operations fail on missing fields, duplicate events, and
-                ambiguous requests. Here is how we design around them.
+                Not every business needs a custom application. And not every
+                project belongs in a page builder. We recommend the platform
+                that fits your goals, functionality, content workflow, and
+                long-term plans.
               </p>
             </div>
 
-            <div className="mt-10 overflow-hidden rounded-2xl border border-border bg-paper">
-              <div className="grid grid-cols-1 border-b border-border bg-surface/70 px-6 py-3.5 text-xs font-semibold tracking-wider text-muted uppercase md:grid-cols-2">
-                <span>Typical Fragile Automations</span>
-                <span className="hidden text-blue md:block">
-                  SpeedyLoop Approach
-                </span>
-              </div>
-              <div className="divide-y divide-border">
-                {COMPARISON_ROWS.map((row) => (
-                  <div
-                    key={row.speedyloop}
-                    className="grid grid-cols-1 gap-4 px-6 py-5 md:grid-cols-2 md:gap-8"
-                  >
-                    <div className="flex items-start gap-2.5 text-sm text-muted">
-                      <XCircle className="mt-0.5 h-4 w-4 shrink-0 text-red-500/80" />
-                      <span>{row.typical}</span>
-                    </div>
-                    <div className="flex items-start gap-2.5 text-sm font-medium text-ink">
+            <div className="mt-10 grid gap-6 md:grid-cols-2">
+              <div className="rounded-2xl border border-border bg-paper p-7">
+                <div className="inline-flex items-center gap-2 rounded-full bg-surface px-3 py-1 text-xs font-semibold text-ink">
+                  <Globe className="h-3.5 w-3.5 text-blue" />
+                  WordPress Development
+                </div>
+                <h3 className="mt-4 text-lg font-bold text-ink">
+                  WordPress is often a strong fit when:
+                </h3>
+                <ul className="mt-4 space-y-2.5 text-sm text-ink/85">
+                  {[
+                    "You need a business or corporate website.",
+                    "Your team wants to update pages and content easily.",
+                    "The project fits a proven CMS workflow.",
+                    "You want to launch with a practical, maintainable setup.",
+                  ].map((item) => (
+                    <li key={item} className="flex items-start gap-2.5">
                       <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-blue" />
-                      <span>{row.speedyloop}</span>
-                    </div>
-                  </div>
-                ))}
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
+
+              <div className="rounded-2xl border border-border bg-paper p-7">
+                <div className="inline-flex items-center gap-2 rounded-full bg-blue-soft px-3 py-1 text-xs font-semibold text-blue">
+                  <Code2 className="h-3.5 w-3.5" />
+                  Custom Next.js / React
+                </div>
+                <h3 className="mt-4 text-lg font-bold text-ink">
+                  Custom Next.js / React is often a strong fit when:
+                </h3>
+                <ul className="mt-4 space-y-2.5 text-sm text-ink/85">
+                  {[
+                    "Your project needs custom user experiences or application workflows.",
+                    "You need tailored integrations or interactive functionality.",
+                    "Your product requirements go beyond a conventional CMS website.",
+                    "You need a custom architecture planned around specific requirements.",
+                  ].map((item) => (
+                    <li key={item} className="flex items-start gap-2.5">
+                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-blue" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+
+            <div className="mt-8">
+              <GlowButton href="/contact" size="md">
+                Not Sure Which Platform Fits? Let&apos;s Talk.
+              </GlowButton>
             </div>
           </div>
         </ScrollReveal>
       </section>
 
-      {/* 4b. Interactive Workflow Estimator */}
-      <section className="border-b border-border bg-paper py-16 sm:py-20">
+      {/* Section 5 — Delivery Promise (Qualified 4–5 Day Standard Website Workflow) */}
+      <section className="border-b border-border bg-paper py-20 sm:py-24">
         <ScrollReveal>
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <WorkflowEstimator />
+            <div className="max-w-3xl">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface px-3 py-1 text-xs font-semibold text-muted uppercase">
+                <CalendarCheck className="h-3.5 w-3.5 text-blue" />
+                Built With A Clear Plan
+              </span>
+              <h2 className="mt-4 text-3xl font-bold tracking-tight text-ink sm:text-4xl">
+                Move from idea to launch — without unnecessary delays.
+              </h2>
+              <p className="mt-3 text-base text-muted">
+                A focused business website does not need an endless production
+                cycle. With an agreed scope, prepared content, and timely
+                feedback, eligible standard business websites can be delivered
+                in as little as 4–5 days.
+              </p>
+            </div>
+
+            <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {DELIVERY_DAYS.map((item) => (
+                <div
+                  key={item.day}
+                  className="rounded-2xl border border-border bg-surface/60 p-6"
+                >
+                  <p className="text-sm font-bold text-blue">{item.day}</p>
+                  <p className="mt-2 text-sm leading-relaxed text-ink/85">
+                    {item.detail}
+                  </p>
+                </div>
+              ))}
+            </div>
+
+            <p className="mt-6 rounded-xl border border-border bg-surface px-5 py-3.5 text-xs leading-relaxed text-muted">
+              <strong>Qualification note:</strong> This is an indicative workflow
+              for eligible, clearly scoped standard websites. Content delays,
+              complex functionality, integrations, custom applications, and
+              additional revision rounds can extend the timeline. Final delivery
+              dates are confirmed in the project agreement.
+            </p>
           </div>
         </ScrollReveal>
       </section>
 
-      {/* 5. Featured Projects (CMS Dynamic) */}
-      <section className="border-b border-border bg-paper py-20 sm:py-24">
+      {/* Section 6 — Selected Work (CMS Dynamic or Honest Alternative) */}
+      <section className="border-b border-border bg-surface py-20 sm:py-24">
         <ScrollReveal>
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-              <div>
-                <span className="inline-block rounded-full border border-border bg-surface px-3 py-1 text-xs font-semibold text-muted">
+              <div className="max-w-2xl">
+                <span className="inline-block rounded-full border border-border bg-paper px-3 py-1 text-xs font-semibold text-muted uppercase">
                   Selected Work
                 </span>
                 <h2 className="mt-3 text-3xl font-bold tracking-tight text-ink sm:text-4xl">
-                  Projects, prototypes & research builds
+                  Thoughtful work, built for real-world needs.
                 </h2>
+                <p className="mt-2 text-sm text-muted">
+                  Independent concepts and studio builds are clearly labeled to
+                  distinguish them from commissioned client work.
+                </p>
               </div>
               <Link
                 href="/projects"
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-blue hover:underline"
+                className="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-blue hover:underline"
               >
-                View all projects
+                View All Projects
                 <ArrowRight className="h-4 w-4" />
               </Link>
             </div>
 
             {featuredProjects.length === 0 ? (
-              <div className="mt-10 rounded-xl border border-border bg-surface p-10 text-center text-sm text-muted">
-                Projects are published dynamically from the SpeedyLoop CMS.
+              <div className="mt-10 rounded-2xl border border-border bg-paper p-8 sm:p-10">
+                <h3 className="text-xl font-bold text-ink">
+                  We&apos;re preparing our first public case studies.
+                </h3>
+                <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted">
+                  Every project deserves a clear explanation of the problem,
+                  decisions, and work behind the final result. In the meantime,
+                  explore how we approach website strategy, design, and launch.
+                </p>
+                <div className="mt-6">
+                  <GlowButton href="/contact" size="sm">
+                    Discuss Your Project
+                  </GlowButton>
+                </div>
               </div>
             ) : (
               <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -512,7 +632,7 @@ export default async function HomePage() {
                         </p>
                       </div>
                       <div className="mt-5 flex items-center gap-1.5 text-sm font-semibold text-ink group-hover:text-blue">
-                        Read case study
+                        View Case Study
                         <ArrowRight className="h-4 w-4" />
                       </div>
                     </div>
@@ -524,89 +644,20 @@ export default async function HomePage() {
         </ScrollReveal>
       </section>
 
-      {/* 5b. Featured Templates (CMS Dynamic) */}
-      {featuredTemplates.length > 0 && (
-        <section className="border-b border-border bg-surface py-20 sm:py-24">
-          <ScrollReveal>
-            <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-              <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-                <div>
-                  <span className="inline-block rounded-full border border-border bg-paper px-3 py-1 text-xs font-semibold text-muted">
-                    Templates & Blueprints
-                  </span>
-                  <h2 className="mt-3 text-3xl font-bold tracking-tight text-ink sm:text-4xl">
-                    Ready-to-use Website, AI Agent & Automation Templates
-                  </h2>
-                </div>
-                <Link
-                  href="/templates"
-                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-blue hover:underline"
-                >
-                  Browse all templates
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
-              </div>
-
-              <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-                {featuredTemplates.map((tpl) => (
-                  <Link
-                    key={tpl.id}
-                    href={`/templates/${tpl.slug}`}
-                    className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-paper transition-all duration-300 hover:-translate-y-1 hover:border-ink/30 hover:shadow-lg"
-                  >
-                    <div className="aspect-[16/10] w-full overflow-hidden border-b border-border bg-surface">
-                      <img
-                        src={tpl.cover_image_url || "/og-image.png"}
-                        alt={tpl.title}
-                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                      />
-                    </div>
-                    <div className="flex flex-1 flex-col justify-between p-6">
-                      <div>
-                        <div className="flex items-center justify-between gap-2">
-                          <span className="rounded-full bg-blue-soft px-2.5 py-0.5 text-[11px] font-semibold text-blue">
-                            {tpl.template_type}
-                          </span>
-                          <span className="font-mono text-xs font-bold text-ink">
-                            {tpl.is_free
-                              ? "Free"
-                              : `$${tpl.price_usd} · ৳${tpl.price_bdt.toLocaleString("en-US")}`}
-                          </span>
-                        </div>
-                        <h3 className="mt-3 text-lg font-bold text-ink group-hover:text-blue">
-                          {tpl.title}
-                        </h3>
-                        <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-muted">
-                          {tpl.excerpt}
-                        </p>
-                      </div>
-                      <div className="mt-5 flex items-center gap-1.5 text-sm font-semibold text-ink group-hover:text-blue">
-                        View & Buy
-                        <ArrowRight className="h-4 w-4" />
-                      </div>
-                    </div>
-                  </Link>
-                ))}
-              </div>
-            </div>
-          </ScrollReveal>
-        </section>
-      )}
-
-      {/* 6. How We Work */}
+      {/* Section 7 — Process */}
       <section className="bg-dark-surface py-20 text-white sm:py-24">
         <ScrollReveal>
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="max-w-2xl">
-              <span className="inline-block rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs font-semibold text-white/80">
+              <span className="inline-block rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs font-semibold text-white/80 uppercase">
                 How We Work
               </span>
               <h2 className="mt-4 text-3xl font-bold tracking-tight sm:text-4xl">
-                Research-first, iterative, and transparent.
+                A clear process. No unnecessary complexity.
               </h2>
             </div>
 
-            <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+            <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {PROCESS_STEPS.map((item) => (
                 <div
                   key={item.step}
@@ -616,7 +667,7 @@ export default async function HomePage() {
                     {item.step}
                   </span>
                   <h3 className="mt-3 text-lg font-bold">{item.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-white/70">
+                  <p className="mt-2 text-sm leading-relaxed text-white/75">
                     {item.description}
                   </p>
                 </div>
@@ -626,74 +677,110 @@ export default async function HomePage() {
         </ScrollReveal>
       </section>
 
-      {/* 7. Selected Insights (CMS Dynamic) */}
+      {/* Section 8 — SEO Foundation */}
       <section className="border-b border-border bg-paper py-20 sm:py-24">
         <ScrollReveal>
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-              <div>
-                <span className="inline-block rounded-full border border-border bg-surface px-3 py-1 text-xs font-semibold text-muted">
-                  Insights & Research
+            <div className="grid gap-10 rounded-2xl border border-border bg-surface p-8 sm:p-12 lg:grid-cols-12 lg:items-center">
+              <div className="lg:col-span-8">
+                <span className="inline-block rounded-full border border-border bg-paper px-3 py-1 text-xs font-semibold text-muted uppercase">
+                  Ready For Discovery
                 </span>
-                <h2 className="mt-3 text-3xl font-bold tracking-tight text-ink sm:text-4xl">
-                  Notes from engineering and workflow research
+                <h2 className="mt-4 text-2xl font-bold tracking-tight text-ink sm:text-4xl">
+                  A better website starts with a stronger foundation.
                 </h2>
+                <p className="mt-4 text-base leading-relaxed text-ink/85">
+                  We consider search visibility from the beginning — with clear
+                  page structure, meaningful metadata, crawlable content,
+                  responsive layouts, and technical SEO essentials.
+                </p>
+                <p className="mt-3 text-sm leading-relaxed text-muted">
+                  SEO performance depends on competition, content quality,
+                  website history, and ongoing work. We focus on sound
+                  implementation and transparent measurement, not ranking
+                  guarantees.
+                </p>
               </div>
-              <Link
-                href="/insights"
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-blue hover:underline"
-              >
-                Read all articles
-                <ArrowRight className="h-4 w-4" />
-              </Link>
-            </div>
-
-            <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-              {recentPosts.map((post) => (
-                <Link
-                  key={post.id}
-                  href={`/insights/${post.slug}`}
-                  className="group flex flex-col justify-between rounded-2xl border border-border bg-paper p-6 transition-all duration-300 hover:-translate-y-1 hover:border-ink/30 hover:shadow-lg"
-                >
-                  <div>
-                    <div className="flex items-center gap-3 text-xs text-muted">
-                      <span>{formatDate(post.published_at)}</span>
-                      <span>·</span>
-                      <span>{post.reading_time_minutes} min read</span>
-                    </div>
-                    <h3 className="mt-3 text-lg font-bold text-ink group-hover:text-blue">
-                      {post.title}
-                    </h3>
-                    <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-muted">
-                      {post.excerpt}
-                    </p>
-                  </div>
-                  <div className="mt-6 flex items-center gap-1.5 text-sm font-semibold text-ink group-hover:text-blue">
-                    Read article
-                    <ArrowRight className="h-4 w-4" />
-                  </div>
-                </Link>
-              ))}
+              <div className="lg:col-span-4 lg:text-right">
+                <GlowButton href="/services/seo" size="md">
+                  Explore SEO Services
+                </GlowButton>
+              </div>
             </div>
           </div>
         </ScrollReveal>
       </section>
 
-      {/* 8. FAQ Section */}
+      {/* Selected Insights */}
+      {recentPosts.length > 0 && (
+        <section className="border-b border-border bg-paper py-20 sm:py-24">
+          <ScrollReveal>
+            <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+              <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+                <div>
+                  <span className="inline-block rounded-full border border-border bg-surface px-3 py-1 text-xs font-semibold text-muted uppercase">
+                    Insights
+                  </span>
+                  <h2 className="mt-3 text-3xl font-bold tracking-tight text-ink sm:text-4xl">
+                    Better websites start with better decisions.
+                  </h2>
+                </div>
+                <Link
+                  href="/insights"
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-blue hover:underline"
+                >
+                  Read all articles
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+              </div>
+
+              <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+                {recentPosts.map((post) => (
+                  <Link
+                    key={post.id}
+                    href={`/insights/${post.slug}`}
+                    className="group flex flex-col justify-between rounded-2xl border border-border bg-paper p-6 transition-all duration-300 hover:-translate-y-1 hover:border-ink/30 hover:shadow-lg"
+                  >
+                    <div>
+                      <div className="flex items-center gap-3 text-xs text-muted">
+                        <span>{formatDate(post.published_at)}</span>
+                        <span>·</span>
+                        <span>{post.reading_time_minutes} min read</span>
+                      </div>
+                      <h3 className="mt-3 text-lg font-bold text-ink group-hover:text-blue">
+                        {post.title}
+                      </h3>
+                      <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-muted">
+                        {post.excerpt}
+                      </p>
+                    </div>
+                    <div className="mt-6 flex items-center gap-1.5 text-sm font-semibold text-ink group-hover:text-blue">
+                      Read article
+                      <ArrowRight className="h-4 w-4" />
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </ScrollReveal>
+        </section>
+      )}
+
+      {/* Section 9 — FAQ */}
       <section className="border-b border-border bg-surface py-20 sm:py-24">
         <ScrollReveal>
           <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
             <div className="text-center">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-paper px-3 py-1 text-xs font-semibold text-muted">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-paper px-3 py-1 text-xs font-semibold text-muted uppercase">
                 <Sparkles className="h-3.5 w-3.5 text-blue" />
                 FAQ
               </span>
               <h2 className="mt-4 text-3xl font-bold tracking-tight text-ink sm:text-4xl">
-                Common questions about working with SpeedyLoop
+                Common questions about working with KodexCanvas
               </h2>
               <p className="mx-auto mt-3 max-w-xl text-sm text-muted sm:text-base">
-                Clear answers on our scope, reliability practices, and how we
-                approach operational automation.
+                Clear answers on timelines, WordPress vs. custom development,
+                redesigns, and SEO.
               </p>
             </div>
 
@@ -704,32 +791,38 @@ export default async function HomePage() {
         </ScrollReveal>
       </section>
 
-      {/* 9. Contact CTA */}
+      {/* Section 10 — Final CTA */}
       <section className="bg-blue py-16 text-white sm:py-20">
         <ScrollReveal>
           <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-8 px-4 sm:px-6 lg:flex-row lg:items-center lg:px-8">
             <div className="max-w-2xl">
               <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
-                Have a repetitive workflow you want to untangle?
+                Have a project in mind? Let&apos;s make it work.
               </h2>
               <p className="mt-3 text-base text-white/90 sm:text-lg">
-                {settings.availability_note}
+                Tell us what your business needs. We&apos;ll help you find the
+                right platform, define a practical scope, and plan the next step.
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-3">
-              <GlowButton href="/contact" size="lg" variant="dark" className="shrink-0">
-                Start a Discovery Conversation
+              <GlowButton
+                href="/contact"
+                size="lg"
+                variant="dark"
+                className="shrink-0"
+              >
+                Discuss Your Project
               </GlowButton>
               <a
-                href={`https://wa.me/${(settings.whatsapp_number || "8801540380805").replace(/[^\d]/g, "")}?text=${encodeURIComponent(
-                  "Hi SpeedyLoop, I would like to discuss a project."
+                href={`https://wa.me/${cleanWa}?text=${encodeURIComponent(
+                  "Hi KodexCanvas, I would like to discuss a website or SEO project."
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn-glossy btn-glossy-secondary btn-glossy-lg shrink-0"
               >
                 <MessageCircle className="h-4 w-4" />
-                WhatsApp
+                Contact via WhatsApp
               </a>
             </div>
           </div>
