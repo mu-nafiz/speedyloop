@@ -22,7 +22,9 @@ import {
 import { formatDate } from "@/lib/utils";
 import { GlowButton } from "@/components/site/GlowButton";
 import { ScrollReveal } from "@/components/site/ScrollReveal";
+import { SpotlightCard } from "@/components/site/SpotlightCard";
 import { FaqAccordion, type FaqItem } from "@/components/site/FaqAccordion";
+import KodexWorkbench from "@/components/home/KodexWorkbench";
 
 export const metadata: Metadata = {
   title: "KodexCanvas | Web Design, Development & SEO",
@@ -396,36 +398,35 @@ export default async function HomePage() {
             </div>
 
             <div className="mt-12 grid gap-6 md:grid-cols-2">
-              {SERVICE_PILLARS.map((pillar) => {
+              {SERVICE_PILLARS.map((pillar, idx) => {
                 const Icon = pillar.icon;
                 return (
-                  <div
-                    key={pillar.id}
-                    className="flex flex-col justify-between rounded-2xl border border-border bg-paper p-7 transition-all duration-300 hover:-translate-y-1 hover:border-ink/30 hover:shadow-lg"
-                  >
-                    <div>
-                      <div
-                        className={`inline-flex h-11 w-11 items-center justify-center rounded-xl ${pillar.accent}`}
-                      >
-                        <Icon className="h-5 w-5" />
+                  <ScrollReveal key={pillar.id} delayMs={idx * 65}>
+                    <SpotlightCard className="flex h-full flex-col justify-between rounded-2xl border border-border bg-paper p-7 transition-all duration-300 hover:-translate-y-1 hover:border-ink/30 hover:shadow-lg">
+                      <div>
+                        <div
+                          className={`inline-flex h-11 w-11 items-center justify-center rounded-xl ${pillar.accent}`}
+                        >
+                          <Icon className="h-5 w-5" />
+                        </div>
+                        <h3 className="mt-5 text-xl font-bold text-ink">
+                          {pillar.title}
+                        </h3>
+                        <p className="mt-3 text-sm leading-relaxed text-muted">
+                          {pillar.description}
+                        </p>
                       </div>
-                      <h3 className="mt-5 text-xl font-bold text-ink">
-                        {pillar.title}
-                      </h3>
-                      <p className="mt-3 text-sm leading-relaxed text-muted">
-                        {pillar.description}
-                      </p>
-                    </div>
-                    <div className="mt-7 border-t border-border pt-4">
-                      <Link
-                        href={pillar.href}
-                        className="inline-flex items-center gap-1.5 text-sm font-semibold text-ink hover:text-blue"
-                      >
-                        {pillar.cta}
-                        <ArrowRight className="h-4 w-4" />
-                      </Link>
-                    </div>
-                  </div>
+                      <div className="mt-7 border-t border-border pt-4">
+                        <Link
+                          href={pillar.href}
+                          className="inline-flex items-center gap-1.5 text-sm font-semibold text-ink hover:text-blue"
+                        >
+                          {pillar.cta}
+                          <ArrowRight className="h-4 w-4" />
+                        </Link>
+                      </div>
+                    </SpotlightCard>
+                  </ScrollReveal>
                 );
               })}
             </div>
@@ -498,6 +499,14 @@ export default async function HomePage() {
                   ))}
                 </ul>
               </div>
+            </div>
+
+            <div className="mt-10">
+              <KodexWorkbench
+                accent="#176BFF"
+                siteName="Client Business"
+                defaultTheme="light"
+              />
             </div>
 
             <div className="mt-8">
@@ -598,45 +607,45 @@ export default async function HomePage() {
               </div>
             ) : (
               <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-                {featuredProjects.map((project) => (
-                  <Link
-                    key={project.id}
-                    href={`/projects/${project.slug}`}
-                    className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-paper transition-all duration-300 hover:-translate-y-1 hover:border-ink/30 hover:shadow-lg"
-                  >
-                    <div className="aspect-[16/10] w-full overflow-hidden border-b border-border bg-surface">
-                      <img
-                        src={project.cover_image_url || "/og-image.png"}
-                        alt={project.title}
-                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                      />
-                    </div>
-                    <div className="flex flex-1 flex-col justify-between p-6">
-                      <div>
-                        <div className="flex flex-wrap items-center gap-2">
-                          <span className="rounded-full bg-blue-soft px-2.5 py-0.5 text-xs font-semibold text-blue">
-                            {project.project_type}
-                          </span>
-                          {project.category_ids[0] &&
-                            categoryMap.get(project.category_ids[0]) && (
-                              <span className="text-xs font-medium text-muted">
-                                {categoryMap.get(project.category_ids[0])}
-                              </span>
-                            )}
+                {featuredProjects.map((project, idx) => (
+                  <ScrollReveal key={project.id} delayMs={idx * 70}>
+                    <SpotlightCard className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-paper transition-all duration-300 hover:-translate-y-1 hover:border-ink/30 hover:shadow-lg">
+                      <Link href={`/projects/${project.slug}`} className="flex h-full flex-col">
+                        <div className="aspect-[16/10] w-full overflow-hidden border-b border-border bg-surface">
+                          <img
+                            src={project.cover_image_url || "/og-image.png"}
+                            alt={project.title}
+                            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                          />
                         </div>
-                        <h3 className="mt-3 text-lg font-bold text-ink group-hover:text-blue">
-                          {project.title}
-                        </h3>
-                        <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-muted">
-                          {project.excerpt}
-                        </p>
-                      </div>
-                      <div className="mt-5 flex items-center gap-1.5 text-sm font-semibold text-ink group-hover:text-blue">
-                        View Case Study
-                        <ArrowRight className="h-4 w-4" />
-                      </div>
-                    </div>
-                  </Link>
+                        <div className="flex flex-1 flex-col justify-between p-6">
+                          <div>
+                            <div className="flex flex-wrap items-center gap-2">
+                              <span className="rounded-full bg-blue-soft px-2.5 py-0.5 text-xs font-semibold text-blue">
+                                {project.project_type}
+                              </span>
+                              {project.category_ids[0] &&
+                                categoryMap.get(project.category_ids[0]) && (
+                                  <span className="text-xs font-medium text-muted">
+                                    {categoryMap.get(project.category_ids[0])}
+                                  </span>
+                                )}
+                            </div>
+                            <h3 className="mt-3 text-lg font-bold text-ink group-hover:text-blue">
+                              {project.title}
+                            </h3>
+                            <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-muted">
+                              {project.excerpt}
+                            </p>
+                          </div>
+                          <div className="mt-5 flex items-center gap-1.5 text-sm font-semibold text-ink group-hover:text-blue">
+                            View Case Study
+                            <ArrowRight className="h-4 w-4" />
+                          </div>
+                        </div>
+                      </Link>
+                    </SpotlightCard>
+                  </ScrollReveal>
                 ))}
               </div>
             )}

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Manrope } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/site/ThemeProvider";
+import { ApplePointer } from "@/components/site/ApplePointer";
 
 const manrope = Manrope({
   subsets: ["latin"],
@@ -60,7 +61,10 @@ export default function RootLayout({
   return (
     <html lang="en" className={manrope.variable} suppressHydrationWarning>
       <body className="min-h-screen bg-paper text-ink antialiased">
-        <ThemeProvider>{children}</ThemeProvider>
+        <ThemeProvider>
+          <ApplePointer />
+          {children}
+        </ThemeProvider>
       </body>
     </html>
   );

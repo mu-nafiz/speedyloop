@@ -3,13 +3,16 @@ import {
   CheckCircle2,
   Code2,
   Compass,
+  Github,
   Handshake,
   Layers,
+  Linkedin,
   ShieldCheck,
   Sparkles,
 } from "lucide-react";
 import { GlowButton } from "@/components/site/GlowButton";
 import { ScrollReveal } from "@/components/site/ScrollReveal";
+import { SpotlightCard } from "@/components/site/SpotlightCard";
 
 export const metadata: Metadata = {
   title: "About KodexCanvas | Thoughtful Web Design & Development",
@@ -204,28 +207,73 @@ export default function AboutPage() {
               Operating Principles
             </h2>
             <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {PRINCIPLES.map((p) => {
+              {PRINCIPLES.map((p, idx) => {
                 const Icon = p.icon;
                 return (
-                  <div
-                    key={p.title}
-                    className="rounded-2xl border border-border bg-paper p-6"
-                  >
-                    <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-surface text-blue">
-                      <Icon className="h-5 w-5" />
-                    </div>
-                    <h3 className="mt-4 text-base font-bold text-ink">
-                      {p.title}
-                    </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-muted">
-                      {p.description}
-                    </p>
-                  </div>
+                  <ScrollReveal key={p.title} delayMs={idx * 60}>
+                    <SpotlightCard className="h-full rounded-2xl border border-border bg-paper p-6">
+                      <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-surface text-blue">
+                        <Icon className="h-5 w-5" />
+                      </div>
+                      <h3 className="mt-4 text-base font-bold text-ink">
+                        {p.title}
+                      </h3>
+                      <p className="mt-2 text-sm leading-relaxed text-muted">
+                        {p.description}
+                      </p>
+                    </SpotlightCard>
+                  </ScrollReveal>
                 );
               })}
             </div>
 
-            <div className="mt-14 rounded-2xl border border-border bg-surface p-8 sm:p-10">
+            {/* Founder */}
+            <div className="mt-14 grid items-center gap-8 rounded-2xl border border-border bg-paper p-6 sm:grid-cols-12 sm:p-8">
+              <div className="sm:col-span-4">
+                <div className="aspect-[4/5] overflow-hidden rounded-xl border border-border bg-surface">
+                  <img
+                    src="/Founder.png"
+                    alt="Founder of KodexCanvas"
+                    className="h-full w-full object-cover"
+                  />
+                </div>
+              </div>
+              <div className="sm:col-span-8">
+                <span className="inline-block rounded-full bg-blue-soft px-3 py-1 text-xs font-semibold text-blue uppercase">
+                  Leadership
+                </span>
+                <h2 className="mt-3 text-2xl font-bold text-ink">
+                  Founder — KodexCanvas
+                </h2>
+                <p className="mt-3 text-sm leading-relaxed text-muted sm:text-base">
+                  Leading design, custom Next.js/React engineering, WordPress
+                  builds, and technical SEO foundations—working directly with
+                  clients from discovery through launch.
+                </p>
+                <div className="mt-5 flex flex-wrap items-center gap-3">
+                  <a
+                    href="https://github.com/mu-nafiz"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-glossy btn-glossy-secondary btn-glossy-sm"
+                  >
+                    <Github className="h-3.5 w-3.5" />
+                    GitHub
+                  </a>
+                  <a
+                    href="https://www.linkedin.com/in/mu-nafiz/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-glossy btn-glossy-secondary btn-glossy-sm"
+                  >
+                    <Linkedin className="h-3.5 w-3.5" />
+                    LinkedIn
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div className="mt-10 rounded-2xl border border-border bg-surface p-8 sm:p-10">
               <h2 className="text-2xl font-bold text-ink">
                 A partnership built on clear communication.
               </h2>

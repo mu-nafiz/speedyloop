@@ -1,6 +1,7 @@
 import { SiteHeader } from "@/components/site/Header";
 import { SiteFooter } from "@/components/site/Footer";
 import { ScrollProgress } from "@/components/site/ScrollProgress";
+import { PageTransition } from "@/components/site/PageTransition";
 import {
   getSiteSettings,
   promoteDueScheduledContent,
@@ -20,7 +21,9 @@ export default async function SiteLayout({
     <div className="flex min-h-screen flex-col">
       <ScrollProgress />
       <SiteHeader />
-      <main className="flex-1">{children}</main>
+      <main className="flex-1">
+        <PageTransition>{children}</PageTransition>
+      </main>
       <SiteFooter settings={settings} />
     </div>
   );

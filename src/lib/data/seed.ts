@@ -530,10 +530,11 @@ export const INITIAL_SEED_STATE: DatabaseState = {
     availability_note:
       "Currently accepting discovery conversations for Custom Web Development, WordPress, Redesign, and SEO projects.",
     social_links: {
-      github: "https://github.com/kodexcanvas",
-      linkedin: "https://linkedin.com/company/kodexcanvas",
-      instagram: "https://instagram.com/kodexcanvas",
-      facebook: "https://facebook.com/kodexcanvas",
+      github: "https://github.com/mu-nafiz",
+      linkedin: "https://www.linkedin.com/in/mu-nafiz/",
+      instagram: "https://www.instagram.com/mu.nafiz/",
+      facebook: "https://www.facebook.com/kodexcanvas",
+      youtube: "https://www.youtube.com/channel/UCUNghI5qTP_4i51x8mtlCDQ",
     },
     seo_defaults: {
       title_template: "%s | KodexCanvas",

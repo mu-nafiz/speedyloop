@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   BookOpen,
   FolderKanban,
@@ -31,8 +31,32 @@ export function SiteHeader() {
   const { theme } = useTheme();
   const [mobileOpen, setMobileOpen] = useState(false);
 
+  const navRef = useRef<HTMLElement>(null);
+  const linkRefs = useRef<Record<string, HTMLAnchorElement | null>>({});
+  const [pillStyle, setPillStyle] = useState<{
+    left: number;
+    width: number;
+    opacity: number;
+  }>({ left: 0, width: 0, opacity: 0 });
+
   useEffect(() => {
     setMobileOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    const activeItem = NAV_LINKS.find((item) =>
+      item.href === "/" ? pathname === "/" : pathname.startsWith(item.href)
+    );
+    const activeEl = activeItem ? linkRefs.current[activeItem.href] : null;
+    if (activeEl) {
+      setPillStyle({
+        left: activeEl.offsetLeft,
+        width: activeEl.offsetWidth,
+        opacity: 1,
+      });
+    } else {
+      setPillStyle((prev) => ({ ...prev, opacity: 0 }));
+    }
   }, [pathname]);
 
   useEffect(() => {
@@ -62,12 +86,27 @@ export function SiteHeader() {
                   : "/brand/logo-horizontal-color.svg"
               }
               alt="KodexCanvas"
+              width={156}
+              height={28}
               className="h-7 w-auto"
             />
           </Link>
 
-          {/* Desktop Nav (no icons on desktop) */}
-          <nav className="hidden items-center gap-0.5 md:flex" aria-label="Primary">
+          {/* Desktop Nav with Sliding Active Pill */}
+          <nav
+            ref={navRef}
+            className="relative hidden items-center gap-0.5 md:flex"
+            aria-label="Primary"
+          >
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute top-0 bottom-0 rounded-full bg-surface transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+              style={{
+                left: pillStyle.left,
+                width: pillStyle.width,
+                opacity: pillStyle.opacity,
+              }}
+            />
             {NAV_LINKS.map((item) => {
               const active =
                 item.href === "/"
@@ -76,12 +115,13 @@ export function SiteHeader() {
               return (
                 <Link
                   key={item.href}
+                  ref={(el) => {
+                    linkRefs.current[item.href] = el;
+                  }}
                   href={item.href}
                   className={cn(
-                    "rounded-full px-3 py-1.5 text-[13px] font-medium transition-colors",
-                    active
-                      ? "bg-surface text-ink font-semibold"
-                      : "text-muted hover:text-ink"
+                    "relative z-10 rounded-full px-3.5 py-1.5 text-[13px] font-medium transition-colors",
+                    active ? "text-ink font-semibold" : "text-muted hover:text-ink"
                   )}
                 >
                   {item.label}

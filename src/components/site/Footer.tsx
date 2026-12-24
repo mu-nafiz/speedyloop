@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Facebook, Github, Instagram, Linkedin } from "lucide-react";
+import { Facebook, Github, Instagram, Linkedin, Youtube } from "lucide-react";
 import type { SiteSettings } from "@/types/cms";
 import { AnimatedFooterWordmark } from "./AnimatedFooterWordmark";
 
@@ -13,23 +13,30 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
   const socials = [
     {
       name: "GitHub",
-      href: settings.social_links.github || "https://github.com/kodexcanvas",
+      href: settings.social_links.github || "https://github.com/mu-nafiz",
       icon: Github,
     },
     {
       name: "LinkedIn",
-      href: settings.social_links.linkedin || "https://linkedin.com/company/kodexcanvas",
+      href: settings.social_links.linkedin || "https://www.linkedin.com/in/mu-nafiz/",
       icon: Linkedin,
     },
     {
       name: "Instagram",
-      href: settings.social_links.instagram || "https://instagram.com/kodexcanvas",
+      href: settings.social_links.instagram || "https://www.instagram.com/mu.nafiz/",
       icon: Instagram,
     },
     {
       name: "Facebook",
-      href: settings.social_links.facebook || "https://facebook.com/kodexcanvas",
+      href: settings.social_links.facebook || "https://www.facebook.com/kodexcanvas",
       icon: Facebook,
+    },
+    {
+      name: "YouTube",
+      href:
+        settings.social_links.youtube ||
+        "https://www.youtube.com/channel/UCUNghI5qTP_4i51x8mtlCDQ",
+      icon: Youtube,
     },
   ];
 
@@ -42,6 +49,8 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
               <img
                 src="/brand/logo-horizontal-white.svg"
                 alt="KodexCanvas"
+                width={156}
+                height={28}
                 className="h-7 w-auto"
               />
             </Link>

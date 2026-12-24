@@ -215,6 +215,24 @@ export function SettingsClient({ initial }: { initial: SiteSettings }) {
             className="mt-1 w-full rounded-md border border-border px-3 py-2 text-xs"
           />
         </div>
+        <div>
+          <label className="block text-xs font-semibold text-muted">
+            YouTube URL
+          </label>
+          <input
+            value={settings.social_links.youtube ?? ""}
+            onChange={(e) =>
+              setSettings({
+                ...settings,
+                social_links: {
+                  ...settings.social_links,
+                  youtube: e.target.value,
+                },
+              })
+            }
+            className="mt-1 w-full rounded-md border border-border px-3 py-2 text-xs"
+          />
+        </div>
       </div>
 
       <button

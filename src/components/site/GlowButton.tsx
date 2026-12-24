@@ -1,5 +1,8 @@
+"use client";
+
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import { useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 
 interface BaseProps {
@@ -32,6 +35,9 @@ export function GlowButton({
   icon,
   ...rest
 }: GlowButtonProps) {
+  const [offset, setOffset] = useState({ x: 0, y: 0 });
+  const ref = useRef<HTMLElement | null>(null);
+
   const sizeClass =
     size === "sm"
       ? "btn-glossy-sm"
@@ -45,6 +51,25 @@ export function GlowButton({
       : variant === "dark"
       ? "btn-glossy-dark"
       : "";
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
+    const el = ref.current;
+    if (!el) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const rect = el.getBoundingClientRect();
+    const dx = (e.clientX - (rect.left + rect.width / 2)) / (rect.width / 2);
+    const dy = (e.clientY - (rect.top + rect.height / 2)) / (rect.height / 2);
+    setOffset({ x: dx * 3, y: dy * 2.5 });
+  };
+
+  const handleMouseLeave = () => {
+    setOffset({ x: 0, y: 0 });
+  };
+
+  const magneticStyle: React.CSSProperties =
+    offset.x !== 0 || offset.y !== 0
+      ? { transform: `translate3d(${offset.x}px, ${offset.y}px, 0)` }
+      : {};
 
   const content = (
     <>
@@ -60,8 +85,12 @@ export function GlowButton({
   if ("href" in rest && rest.href) {
     return (
       <Link
+        ref={ref as React.RefObject<HTMLAnchorElement>}
         href={rest.href}
         onClick={rest.onClick}
+        onMouseMove={handleMouseMove}
+        onMouseLeave={handleMouseLeave}
+        style={magneticStyle}
         className={cn("btn-glossy", variantClass, sizeClass, className)}
       >
         {content}
@@ -71,9 +100,13 @@ export function GlowButton({
 
   return (
     <button
+      ref={ref as React.RefObject<HTMLButtonElement>}
       type={rest.type ?? "button"}
       onClick={rest.onClick}
       disabled={rest.disabled}
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+      style={magneticStyle}
       className={cn("btn-glossy", variantClass, sizeClass, className)}
     >
       {content}
